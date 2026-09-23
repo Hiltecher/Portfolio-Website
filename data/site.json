@@ -1,0 +1,47 @@
+{
+  "name": "Mano",
+  "handle": "MANO",
+  "timezone": "Europe/London",
+  "title": "Motorsport Software & Vehicle Dynamics Engineer",
+  "tagline": "MEng Software Engineering student splitting time between Simulink at Analog Devices and vehicle dynamics at HWRacing, with a sim racing league and a telemetry channel on the side.",
+  "location": "Edinburgh, UK",
+  "email": "manoracing81@gmail.com",
+  "phone": "07419 995109",
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/manomanikandan/" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@CamberF1" },
+    { "label": "CV (PDF)", "url": "assets/cv.pdf" }
+  ],
+  "stats": [
+    { "value": "2027", "label": "MEng graduation" },
+    { "value": "4", "label": "Motorsport roles" },
+    { "value": "2", "label": "Industrial placements" }
+  ],
+  "about": {
+    "paragraphs": [
+      "I am a final year MEng Software Engineering student at Heriot-Watt University, on track for First Class Honours and currently interning at Analog Devices. My interests sit right at the crossing point of code and the car, covering vehicle dynamics, simulation and the software underneath both.",
+      "At HWRacing I have worked my way from writing the vehicle control unit's core software to directing team operations, and now to running lap time simulation and setup research in IPG CarMaker. I also spent a summer as a race engineer for Virtualdrivers by TX3, calling strategy trackside in the GPVWC rFactor 2 series.",
+      "Outside the day job, I founded Camber F1, a channel that explains F1 telemetry and vehicle dynamics to anyone curious enough to ask, and I run Assetto Formula Open, a sim racing league I built the server infrastructure and telemetry pipelines for myself."
+    ],
+    "facts": [
+      { "label": "Studying", "value": "MEng Software Engineering" },
+      { "label": "University", "value": "Heriot-Watt, 2027" },
+      { "label": "Based", "value": "Edinburgh" },
+      { "label": "Focus", "value": "Vehicle dynamics / Simulation / Embedded" }
+    ],
+    "skills": {
+      "Vehicle Dynamics & Simulation": ["IPG CarMaker", "MoTeC", "Simulink", "MATLAB"],
+      "Programming & Data": ["Python", "C", "Java", "JavaScript", "SQL", "HTML/CSS"],
+      "Systems & Tooling": ["Node.js", "React", "Git", "Socket.io"]
+    }
+  },
+
+  "sections": [
+    { "id": "worked-with", "type": "logos", "label": "Companies I've worked with", "banner": true },
+    { "id": "software",   "type": "projects",   "label": "Software",   "category": "software",   "intro": "Simulation, telemetry and signal-processing work." },
+    { "id": "motorsport", "type": "projects",   "label": "Motorsport", "category": "motorsport", "intro": "Race engineering, vehicle dynamics, sim racing and content." },
+    { "id": "experience", "type": "experience", "label": "Experience" },
+    { "id": "about",      "type": "about",      "label": "About" },
+    { "id": "contact",    "type": "contact",    "label": "Contact" }
+  ]
+}

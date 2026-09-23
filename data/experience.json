@@ -1,0 +1,38 @@
+[
+  {
+    "period": "Summer 2026 to now",
+    "title": "Embedded Systems Intern",
+    "org": "Analog Devices",
+    "note": "Benchmarking PLL and zero crossing frequency tracking algorithms for grid synchronisation, and building a Simulink verification framework to test them properly."
+  },
+  {
+    "period": "2025 to now",
+    "title": "Vehicle Dynamics Engineer",
+    "org": "HWRacing",
+    "note": "Running lap time simulation and vehicle setup R&D in IPG CarMaker, correlating results against optimum to deliver a strong submission for LTS."
+  },
+  {
+    "period": "2024",
+    "title": "Operations Director",
+    "org": "HWRacing",
+    "note": "Directed sponsorship, budgeting and HR for a fifty person Formula Student team, and restructured workflows to free up engineering time before competition deadlines."
+  },
+  {
+    "period": "Summer 2024",
+    "title": "Race Engineer Intern",
+    "org": "Virtual Drivers by TX3",
+    "note": "Used MoTeC telemetry to fine tune vehicle setup and sharpen driver performance, working trackside across the GPVWC rFactor 2 series."
+  },
+  {
+    "period": "Summer 2024",
+    "title": "Embedded Systems Intern",
+    "org": "Analog Devices",
+    "note": "Built a curve fitting algorithm in MATLAB and Simulink, later shipped as a block in the company's standard Simulink library, and optimised a compiler pipeline for runtime."
+  },
+  {
+    "period": "2023",
+    "title": "VCU Software Engineer",
+    "org": "HWRacing",
+    "note": "Rewrote the Simulink control logic for the car's Vehicle Control Unit and looked after the team's software infrastructure and documentation."
+  }
+]

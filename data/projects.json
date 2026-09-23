@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Automotive Simulation Framework",
+    "category": "software",
+    "status": "Dissertation",
+    "year": "2025 to 2026",
+    "role": "Sole developer, MEng Honours Project",
+    "description": "A dissertation project built on the CARLA engine to stress test road and vehicle safety standards. The framework is aimed at bringing simulation software into real world safety verification, with an eye on race track safety testing too.",
+    "tags": ["CARLA", "Python", "Simulation"],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "PLL frequency-tracking benchmark",
+    "category": "software",
+    "status": "Internship",
+    "year": "2026",
+    "role": "Embedded Systems Intern, Analog Devices",
+    "description": "Benchmarking MathWorks PLL architectures against a custom zero crossing detector for grid synchronisation, and building a software in the loop verification framework in Simulink. Along the way I found and fixed a normalisation defect in a three phase SRF-PLL that was quietly hurting tracking accuracy under fault conditions.",
+    "tags": ["Simulink", "MATLAB", "PLL", "SIL"],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "Curve-fitting library block",
+    "category": "software",
+    "status": "Internship",
+    "year": "2024",
+    "role": "Embedded Systems Intern, Analog Devices",
+    "description": "Designed a curve fitting algorithm in MATLAB and Simulink for fitting lines of best fit across very large datasets, then shipped it as a predefined block in the company's standard Simulink library. I also optimised the surrounding compiler pipeline to cut runtime while keeping accuracy intact.",
+    "tags": ["MATLAB", "Simulink", "Signal processing"],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "SF1000 telemetry bridge",
+    "category": "software",
+    "status": "Personal project",
+    "year": "2026",
+    "role": "Personal project",
+    "description": "A C# .NET 8 application that reads Assetto Corsa and rFactor 2 shared memory telemetry and streams it to a Thrustmaster SF1000 wheel as F1 2020 UDP packets over Wi-Fi.",
+    "tags": ["C#", ".NET 8", "Telemetry"],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "HWRacing",
+    "category": "motorsport",
+    "status": "Team",
+    "year": "2023 to now",
+    "role": "Vehicle Dynamics Engineer, previously Operations Director and VCU Software Engineer",
+    "description": "Currently running lap time simulation and setup research in IPG CarMaker, correlating simulated performance against optimum to deliver a strong submission for LTS. Before that I directed sponsorship, budgeting and HR for a fifty person Formula Student team, and before that again I rewrote the control logic for the car's vehicle control unit.",
+    "tags": ["Formula Student", "IPG CarMaker", "Vehicle dynamics"],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "Virtual Drivers by TX3",
+    "category": "motorsport",
+    "status": "Internship",
+    "year": "Summer 2024",
+    "role": "Race Engineer Intern",
+    "description": "Used MoTeC telemetry to fine tune vehicle setup and sharpen driver performance, working trackside across the GPVWC rFactor 2 series and calling strategy live.",
+    "tags": ["MoTeC", "Telemetry", "Esports"],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "Assetto Formula Open",
+    "category": "motorsport",
+    "status": "Since 2023",
+    "year": "2023 to now",
+    "role": "Founder and Technical Director",
+    "description": "A sim racing league I founded and still run the infrastructure for, from the race servers to the pipelines that turn live telemetry into standings, incident review and post race analysis. I also sit as Race Control for a grid of over twenty drivers of mixed ability.",
+    "tags": ["Sim racing", "Telemetry", "League ops"],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "Camber F1",
+    "category": "motorsport",
+    "status": "Since 2020",
+    "year": "2020 to now",
+    "role": "Founder",
+    "description": "A YouTube channel that turns telemetry data and vehicle dynamics theory into breakdowns anyone can follow. It has grown to over seven hundred subscribers with an average of a thousand views a video, and a Discord community that argues about race strategy every weekend.",
+    "tags": ["YouTube", "Telemetry", "Content"],
+    "image": "",
+    "links": [{ "label": "Channel", "url": "https://www.youtube.com/@CamberF1" }]
+  }
+]
