@@ -19,13 +19,6 @@ export function renderTopbar(site, sections) {
   return { brand: h("a", { class: "topbar__brand mono", href: "#top" }, site.handle, h("b", {}, "/"), "portfolio"), nav, clock, indicator };
 }
 
-export function renderFooter(site) {
-  return [
-    h("span", { class: "mono" }, `© ${new Date().getFullYear()} ${site.name}`),
-    h("span", { class: "mono" }, "Built by hand. HTML / CSS / JS.")
-  ];
-}
-
 // Slides the red indicator under a nav link (by section id).
 function moveIndicator(nav, indicator, link) {
   if (!link) { indicator.classList.remove("is-set"); return; }

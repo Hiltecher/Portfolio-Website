@@ -5,7 +5,7 @@ import { render as experience } from "./sections/experience.js";
 import { render as about } from "./sections/about.js";
 import { render as contact } from "./sections/contact.js";
 import { render as logos } from "./sections/logos.js";
-import { renderTopbar, renderFooter, initNav } from "./chrome.js";
+import { renderTopbar, initNav } from "./chrome.js";
 import { initCursor } from "./cursor.js";
 import { initReveal } from "./reveal.js";
 import { initMagnetic } from "./magnetic.js";
@@ -35,7 +35,6 @@ async function boot() {
 
     const topbar = renderTopbar(site, site.sections);
     document.getElementById("topbar").replaceChildren(topbar.brand, topbar.nav, topbar.clock);
-    document.getElementById("footer").replaceChildren(...renderFooter(site));
 
     // Sections marked `banner: true` (e.g. the logo strip) render full-width,
     // with no number or heading, and don't consume a number from the count.

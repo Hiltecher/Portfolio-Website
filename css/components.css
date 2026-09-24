@@ -120,7 +120,6 @@
   text-decoration: none; word-break: break-all; transition: color .2s;
 }
 .contact__mail:hover { color: var(--accent); }
-.contact__phone { margin-top: .75rem; font-size: var(--step-1); color: var(--ink-dim); }
 .contact__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .btn { padding: .6rem 1.1rem; border: var(--rule) solid var(--ink); border-radius: 2px; text-decoration: none; font-weight: 700; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
 .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -149,7 +148,6 @@
 .marquee__item:hover .marquee__wordmark { color: var(--ink); border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
 
-/* ---------- Footer / errors ---------- */
-.footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem var(--gutter); border-top: var(--rule) solid var(--line); color: var(--ink-dim); }
+/* ---------- Errors ---------- */
 .error { max-width: 60ch; margin: 30vh auto; padding: var(--gutter); border: var(--rule) solid var(--accent); }
 .error code { background: var(--bg-raised); padding: 0 .3rem; }

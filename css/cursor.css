@@ -1,6 +1,10 @@
-/* Custom cursor: a small solid dot plus a soft trailing ring that grows
-   and reddens over anything clickable. JS adds .has-cursor to <html> only
-   on mouse devices, so touch users and no-JS visitors keep the normal cursor. */
+/* Custom cursor: a small dot plus a trailing ring that grows red over
+   anything clickable. JS sets transform: translate(...) directly (no
+   transition) on the dot so it tracks the pointer exactly; the ring's own
+   CSS transition on transform is what makes it lag behind -- the browser
+   eases it toward each new position itself, no JS animation loop involved.
+   JS adds .has-cursor to <html> only on mouse devices, so touch users and
+   no-JS visitors keep the normal cursor. */
 .has-cursor, .has-cursor * { cursor: none !important; }
 
 .cursor { position: fixed; inset: 0; z-index: 1000; pointer-events: none; opacity: 0; transition: opacity .25s; }
@@ -9,15 +13,19 @@
 .cursor__dot {
   position: absolute; top: -3px; left: -3px; width: 6px; height: 6px; border-radius: 50%;
   background: var(--ink);
-  transition: scale .15s, background .15s;
+  transition: background .15s, scale .15s;
 }
 .cursor.is-locked .cursor__dot { background: var(--accent); scale: 0; }
 .cursor.is-down .cursor__dot { scale: 1.8; }
 
 .cursor__ring {
-  position: absolute; top: 0; left: 0; border-radius: 50%;
+  position: absolute; top: -16px; left: -16px; width: 32px; height: 32px; border-radius: 50%;
   border: 1px solid rgba(244,243,239,0.35);
-  transition: border-color .2s, background .2s;
+  transition: transform .3s cubic-bezier(.22,.61,.36,1), scale .3s cubic-bezier(.22,.61,.36,1), border-color .2s, background .2s;
 }
-.cursor.is-locked .cursor__ring { border-color: var(--accent); background: rgba(225,6,0,0.1); }
-.cursor.is-down .cursor__ring { scale: .85; }
+.cursor.is-locked .cursor__ring { scale: 2; border-color: var(--accent); background: rgba(225,6,0,0.1); }
+.cursor.is-down .cursor__ring { scale: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor__ring { transition: background .2s, border-color .2s; }
+}
