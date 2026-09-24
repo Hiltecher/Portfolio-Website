@@ -1,44 +1,36 @@
-// Custom cursor: a dot that snaps exactly to the pointer, plus a ring that
-// trails behind it and grows red over anything clickable. Only runs on
-// devices with a fine pointer that can hover (i.e. not touch screens).
+// Custom cursor: one element, one job. A ring follows the pointer with a
+// short CSS transition (that's what gives it a smooth "catch up" feel
+// instead of teleporting), and grows red over anything clickable.
 //
-// Deliberately simple: both elements just get their transform set on every
-// mousemove. The dot has no CSS transition, so it tracks instantly; the
-// ring DOES have a transition on transform, so the browser eases it toward
-// each new target itself. That's what makes it "lag" behind, with no
-// per-frame JS loop and no animating width/height (which is what made the
-// earlier version janky -- width/height changes force layout on every
-// frame; transform/scale changes don't).
+// Kept deliberately to a single element: two elements (a dot plus a
+// separately-lagging ring) each computing their own centering offset was
+// the source of the last two rounds of bugs -- any tiny mismatch between
+// them shows up immediately as the two drifting apart. One element, one
+// position calculation, nothing to fall out of sync.
 
 const TARGETS = "a, button, .card";
+const SIZE = 26; // px -- keep in sync with the width/height in cursor.css
 
 export function initCursor() {
   if (!matchMedia("(pointer: fine) and (hover: hover)").matches) return;
 
-  const root = document.createElement("div");
-  root.className = "cursor";
-  const dot = document.createElement("div");
-  dot.className = "cursor__dot";
-  const ring = document.createElement("div");
-  ring.className = "cursor__ring";
-  root.append(dot, ring);
-  document.body.append(root);
+  const cursor = document.createElement("div");
+  cursor.className = "cursor";
+  document.body.append(cursor);
   document.documentElement.classList.add("has-cursor");
 
   let seen = false;
 
   addEventListener("mousemove", (e) => {
-    const pos = `translate(${e.clientX}px, ${e.clientY}px)`;
-    dot.style.transform = pos;
-    ring.style.transform = pos;
-    if (!seen) { seen = true; root.classList.add("is-visible"); }
+    cursor.style.transform = `translate(${e.clientX - SIZE / 2}px, ${e.clientY - SIZE / 2}px)`;
+    if (!seen) { seen = true; cursor.classList.add("is-visible"); }
   }, { passive: true });
 
   document.addEventListener("mouseover", (e) => {
-    root.classList.toggle("is-locked", !!e.target.closest?.(TARGETS));
+    cursor.classList.toggle("is-locked", !!e.target.closest?.(TARGETS));
   });
-  document.addEventListener("mouseleave", () => root.classList.remove("is-visible"));
-  document.addEventListener("mouseenter", () => seen && root.classList.add("is-visible"));
-  addEventListener("mousedown", () => root.classList.add("is-down"));
-  addEventListener("mouseup", () => root.classList.remove("is-down"));
+  document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
+  document.addEventListener("mouseenter", () => seen && cursor.classList.add("is-visible"));
+  addEventListener("mousedown", () => cursor.classList.add("is-down"));
+  addEventListener("mouseup", () => cursor.classList.remove("is-down"));
 }
