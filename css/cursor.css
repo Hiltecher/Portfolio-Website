@@ -1,22 +1,20 @@
-/* Custom cursor: a single ring that trails the pointer and turns red over
-   anything clickable. JS sets one transform (translate) per mousemove;
-   the CSS transition on transform is what makes it visibly "catch up"
-   rather than teleport -- no JS animation loop involved. JS adds
-   .has-cursor to <html> only on mouse devices, so touch users and
-   no-JS visitors keep the normal cursor. */
+/* Custom cursor: a small solid dot that follows the pointer and turns red
+   over anything clickable. Position and scale are written together as one
+   `transform` string from JS (see cursor.js) -- the only thing CSS animates
+   is that single property, plus color/opacity, so there is nothing here
+   that can desync into two moving parts. */
 .has-cursor, .has-cursor * { cursor: none !important; }
 
 .cursor {
   position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none;
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 1.5px solid var(--ink);
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ink);
   opacity: 0;
-  transition: transform .16s ease-out, scale .2s var(--ease-flow), background .2s, border-color .2s, opacity .25s;
+  transition: transform .15s ease-out, background .2s, opacity .2s;
 }
 .cursor.is-visible { opacity: 1; }
-.cursor.is-locked { scale: 1.7; border-color: var(--accent); background: rgba(225, 6, 0, 0.12); }
-.cursor.is-down { scale: .8; }
+.cursor.is-locked { background: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor { transition: background .2s, border-color .2s, opacity .25s; }
+  .cursor { transition: background .2s, opacity .2s; }
 }
