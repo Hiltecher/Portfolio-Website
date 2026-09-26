@@ -1,16 +1,12 @@
-// Fades and lifts content into place as it enters the viewport.
-// Call once after the page's content is in the DOM. Safe to call again
-// (e.g. after adding content later) -- already-observed elements are skipped.
+// Scroll reveal: windows and cards "draw in" line by line as they enter
+// the viewport (the stepped clip-path lives in base.css). Nothing is
+// hidden until this runs, so if JS fails the page is still fully visible.
 
-const SELECTOR = ".hero > *, .section__head, .section__intro, .card, .role, .about__body > *, .facts, .skills__group, .contact > *";
+const SELECTOR = ".hero__copy > *, .monitor-wrap, .window, .card, .term__row";
 
 export function initReveal() {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const els = document.querySelectorAll(SELECTOR);
-  if (reduced || !("IntersectionObserver" in window)) {
-    els.forEach((el) => el.classList.add("reveal", "is-in"));
-    return;
-  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const els = [...document.querySelectorAll(SELECTOR)];
 
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -18,12 +14,13 @@ export function initReveal() {
       entry.target.classList.add("is-in");
       io.unobserve(entry.target);
     }
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
 
-  els.forEach((el, i) => {
-    if (el.classList.contains("reveal")) return;
+  // stagger siblings so a row of cards paints in one after another
+  els.forEach((el) => {
+    const siblings = [...el.parentElement.children].filter((c) => c.matches(SELECTOR));
+    el.style.setProperty("--rd", `${Math.min(siblings.indexOf(el), 6) * 90}ms`);
     el.classList.add("reveal");
-    el.style.setProperty("--rd", `${(i % 6) * 70}ms`);
     io.observe(el);
   });
 }

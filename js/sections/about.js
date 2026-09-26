@@ -1,19 +1,22 @@
 import { h } from "../dom.js";
+import { pixelIcon } from "../pixel.js";
 
+// About: the bio as a readme, with a "System Properties" panel beside it
+// holding the quick facts and skills (skills drawn as keyboard keys).
 export function render(section, { site }) {
   const { paragraphs = [], facts = [], skills = {} } = site.about || {};
   return h("div", { class: "about" },
-    h("div", { class: "about__body" }, paragraphs.map((p) => h("p", {}, p))),
-    h("div", {},
-      h("div", { class: "facts mono" }, facts.map((f) =>
-        h("div", {}, h("span", { class: "dim" }, f.label), h("span", {}, f.value))
-      )),
-      Object.keys(skills).length
-        ? h("div", { class: "skills" }, Object.entries(skills).map(([group, items]) =>
-            h("div", { class: "skills__group" },
-              h("h3", { class: "mono" }, group),
-              h("div", { class: "skills__chips" }, items.map((s) => h("span", { class: "chip mono" }, s))))))
-        : null
+    h("div", { class: "about__text" }, paragraphs.map((p) => h("p", {}, p))),
+    h("aside", { class: "props" },
+      h("p", { class: "props__title mono" }, pixelIcon("chip", { scale: 2 }), "System properties"),
+      facts.length
+        ? h("dl", { class: "props__facts" }, facts.map((f) =>
+            h("div", {}, h("dt", { class: "mono" }, f.label), h("dd", {}, f.value))))
+        : null,
+      Object.entries(skills).map(([group, items]) =>
+        h("div", { class: "props__group" },
+          h("h3", { class: "mono" }, group),
+          h("div", { class: "props__keys" }, items.map((s) => h("span", { class: "key" }, s)))))
     )
   );
 }

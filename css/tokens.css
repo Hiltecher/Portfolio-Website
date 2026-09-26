@@ -1,34 +1,56 @@
-/* Design tokens -- change the look of the whole site from here. */
+/* Design tokens -- change the look of the whole site from here.
+   Direction: a retro desktop. An electric-blue "boot" hero with a CRT
+   monitor, then a light-grey desktop where every section is a window. */
+
+/* Fonts are self-hosted from assets/fonts (all SIL Open Font License). */
+@font-face { font-family: "Silkscreen"; src: url("../assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Silkscreen"; src: url("../assets/fonts/silkscreen-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "VT323"; src: url("../assets/fonts/vt323-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 :root {
-  /* colour: black / grey base, red detailing */
-  --bg: #0b0b0c;
-  --bg-raised: #161616;
-  --bg-alt: #1c1c1e;
-  --ink: #f4f3ef;
-  --ink-dim: #8c8c92;
-  --line: #242426;
-  --accent: #e10600;
-  --accent-bright: #ff2a1e;
-  --accent-ink: #ffffff;
+  /* colour */
+  --ink: #0c0c0e;          /* outlines, text, hard shadows */
+  --paper: #fbfaf5;        /* window bodies */
+  --desk: #dcdcd5;         /* desktop background */
+  --desk-line: #cbcbc3;    /* desktop grid lines */
+  --chrome: #c9c9c2;       /* title bars, panels */
+  --chrome-dark: #8d8d86;  /* bevel shadow, dim text on chrome */
+  --dim: #5c5c63;          /* secondary text on paper */
+  --blue: #2230ff;         /* electric blue: hero, focus, accents */
+  --blue-deep: #1520c8;
+  --green: #3dff6e;        /* phosphor / highlight */
+  --green-dim: #1f9c44;
+  --crt: #050806;          /* screen black */
+  --red: #ff3b2f;          /* close button only */
 
   /* type */
-  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-pixel: "Silkscreen", "Courier New", monospace;
+  --font-term: "VT323", "Courier New", monospace;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 
-  /* scale */
-  --step--1: clamp(0.72rem, 0.70rem + 0.10vw, 0.80rem);
-  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
-  --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
-  --step-3: clamp(1.8rem, 1.4rem + 2vw, 3rem);
-  --step-hero: clamp(2rem, 10vw, 9rem);
+  --step--1: 0.75rem;
+  --step-0: clamp(0.98rem, 0.95rem + 0.15vw, 1.06rem);
+  --step-1: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  --step-3: clamp(2rem, 1.3rem + 3vw, 3.6rem);
 
-  /* layout */
+  /* shape */
+  --border: 3px;
+  --shadow: 8px;
+  --shadow-sm: 5px;
   --gutter: clamp(1rem, 4vw, 3rem);
-  --max: 1280px;
-  --rule: 1px;
-  --topbar-h: 52px;
+  --max: 1240px;
+  --menubar-h: 40px;
+}
 
-  /* motion */
-  --ease-flow: cubic-bezier(0.16, 0.84, 0.44, 1);
-  --dur: 0.7s;
+@media (max-width: 640px) {
+  :root { --shadow: 5px; --shadow-sm: 4px; --border: 2.5px; }
 }

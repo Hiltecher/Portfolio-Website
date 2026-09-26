@@ -7,7 +7,7 @@
 // source of truth and nothing that can drift apart or fight itself.
 
 const TARGETS = "a, button, .card";
-const SIZE = 20; // px -- keep in sync with the width/height in cursor.css
+const SIZE = 16; // px -- keep in sync with the width/height in cursor.css
 
 export function initCursor() {
   if (!matchMedia("(pointer: fine) and (hover: hover)").matches) return;
@@ -17,12 +17,15 @@ export function initCursor() {
   document.body.append(cursor);
   document.documentElement.classList.add("has-cursor");
 
-  let x = 0, y = 0, locked = false, down = false, seen = false;
+  // Position and click-scale are the only things this function writes to
+  // the transform, and it always writes both together as one string --
+  // the "locked" (hover) state is handled purely in CSS via a class, so
+  // it can never fight with the transform this sets.
+  let x = 0, y = 0, down = false, seen = false;
 
   function paint() {
-    const scale = down ? 0.7 : locked ? 1.8 : 1;
+    const scale = down ? 0.7 : 1;
     cursor.style.transform = `translate(${x - SIZE / 2}px, ${y - SIZE / 2}px) scale(${scale})`;
-    cursor.classList.toggle("is-locked", locked);
   }
 
   addEventListener("mousemove", (e) => {
@@ -32,8 +35,7 @@ export function initCursor() {
   }, { passive: true });
 
   document.addEventListener("mouseover", (e) => {
-    locked = !!e.target.closest?.(TARGETS);
-    paint();
+    cursor.classList.toggle("is-locked", !!e.target.closest?.(TARGETS));
   });
   document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
   document.addEventListener("mouseenter", () => seen && cursor.classList.add("is-visible"));
