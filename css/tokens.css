@@ -1,56 +1,50 @@
 /* Design tokens -- change the look of the whole site from here.
-   Direction: a retro desktop. An electric-blue "boot" hero with a CRT
-   monitor, then a light-grey desktop where every section is a window. */
+   Direction: dark sci-fi HUD. Black base, purple for structure (lines,
+   glows, the particle network), red for the things that matter (active
+   items, main buttons, your name). Display type only on headings; all
+   reading text is a plain sans for legibility. */
 
 /* Fonts are self-hosted from assets/fonts (all SIL Open Font License). */
-@font-face { font-family: "Silkscreen"; src: url("../assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Silkscreen"; src: url("../assets/fonts/silkscreen-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "VT323"; src: url("../assets/fonts/vt323-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tektur"; src: url("../assets/fonts/tektur-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Tektur"; src: url("../assets/fonts/tektur-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../assets/fonts/chakra-petch-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../assets/fonts/chakra-petch-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   /* colour */
-  --ink: #0c0c0e;          /* outlines, text, hard shadows */
-  --paper: #fbfaf5;        /* window bodies */
-  --desk: #dcdcd5;         /* desktop background */
-  --desk-line: #cbcbc3;    /* desktop grid lines */
-  --chrome: #c9c9c2;       /* title bars, panels */
-  --chrome-dark: #8d8d86;  /* bevel shadow, dim text on chrome */
-  --dim: #5c5c63;          /* secondary text on paper */
-  --blue: #2230ff;         /* electric blue: hero, focus, accents */
-  --blue-deep: #1520c8;
-  --green: #3dff6e;        /* phosphor / highlight */
-  --green-dim: #1f9c44;
-  --crt: #050806;          /* screen black */
-  --red: #ff3b2f;          /* close button only */
+  --bg: #07060a;            /* page */
+  --bg-panel: #0f0d15;      /* cards, panels */
+  --bg-raised: #17131f;     /* hover */
+  --line: #2b2538;          /* borders */
+  --line-strong: #463b5c;
+  --text: #eeebf4;          /* headings, key text */
+  --text-body: #d4cfdd;     /* paragraphs (high contrast on --bg) */
+  --text-dim: #9d96ad;      /* labels, meta */
+  --purple: #8b5cf6;
+  --purple-bright: #b69cff; /* purple used as text: brighter for contrast */
+  --purple-glow: rgba(139, 92, 246, 0.35);
+  --red: #ff2d3d;
+  --red-deep: #d9142a;
 
   /* type */
-  --font-pixel: "Silkscreen", "Courier New", monospace;
-  --font-term: "VT323", "Courier New", monospace;
+  --font-display: "Tektur", "Arial Narrow", Arial, sans-serif;
+  --font-hud: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
   --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 
-  --step--1: 0.75rem;
-  --step-0: clamp(0.98rem, 0.95rem + 0.15vw, 1.06rem);
-  --step-1: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
-  --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
-  --step-3: clamp(2rem, 1.3rem + 3vw, 3.6rem);
+  --step--1: 0.78rem;
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
+  --step-1: clamp(1.12rem, 1.02rem + 0.45vw, 1.35rem);
+  --step-2: clamp(1.35rem, 1.15rem + 0.9vw, 1.8rem);
+  --step-3: clamp(2.2rem, 1.4rem + 3.6vw, 4.4rem);
+  --step-hero: clamp(3.2rem, 1.4rem + 6.4vw, 7.2rem);
 
   /* shape */
-  --border: 3px;
-  --shadow: 8px;
-  --shadow-sm: 5px;
-  --gutter: clamp(1rem, 4vw, 3rem);
+  --cut: 14px;              /* size of the chamfered (cut) corners */
+  --gutter: clamp(1.1rem, 4vw, 3rem);
   --max: 1240px;
-  --menubar-h: 40px;
-}
-
-@media (max-width: 640px) {
-  :root { --shadow: 5px; --shadow-sm: 4px; --border: 2.5px; }
+  --nav-h: 60px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

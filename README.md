@@ -2,9 +2,10 @@
 
 Plain HTML / CSS / JS. No build step. All content lives in `data/`.
 
-Design: a retro desktop. An electric-blue boot screen with a CRT monitor
-that types out a terminal session, a logo ticker, then a grid "desktop"
-where every section is a window.
+Design: dark sci-fi HUD. Black base, purple for structure (lines, glows,
+the particle network in the hero), red for the things that matter. Display
+type (Tektur) is only used for big headings; everything you read is in
+IBM Plex Sans, with Chakra Petch for labels and titles.
 
 ## Preview locally
 Browsers block reading JSON from `file://`, so run a tiny server in this folder:
@@ -13,41 +14,42 @@ Browsers block reading JSON from `file://`, so run a tiny server in this folder:
 
 (Windows without python3 on PATH: try `py -m http.server 8000`.)
 
-then open http://localhost:8000
+then open http://localhost:8000 . If you've viewed an older version, do a
+hard refresh (Ctrl + Shift + R) the first time.
+
+## Page order
+Set by the `sections` array in `data/site.json`:
+Hero (with a short intro, which is `tagline` in site.json), What I've built,
+Where I've worked, Outside the office, Contact me.
+Reorder the array to reorder the page; nav links and numbering follow.
 
 ## Common edits
-- **Add a project:** append an object to `data/projects.json`. `category` decides which window shows it (`software` or `motorsport`). Optional: `image`, `links`, and `file` (the name in the card's title bar; otherwise one is made from the title).
-- **Add a role:** append to `data/experience.json`. It shows up as a new line in the terminal log.
-- **Name, tagline, links, stats, skills:** `data/site.json`.
-- **What the CRT types:** `terminal.boot` in `data/site.json` for the boot lines. The rest (whoami, role, stats) is built from your name, title and `stats`.
-- **Hero buttons:** `hero.actions` in `data/site.json`.
-- **Add or reorder sections:** edit the `sections` array in `data/site.json`. Menu items and numbering update automatically. Per-section options:
-  - `file`: the text in the window's title bar
-  - `icon`: a pixel icon name from `js/pixel.js` (`chip`, `flag`, `term`, `note`, `mail`, `floppy`, `diamond`)
-  - `variant`: `terminal` (black CRT window) or `dialog` (narrower, centred)
-  - `ext`: file extension used for project cards in that window
-- **New category (e.g. "Photography"):** add `{ "id": "photo", "type": "projects", "label": "Photography", "category": "photography", "file": "C:\\MANO\\PHOTOS", "icon": "note", "ext": "jpg" }`, then tag projects with `"category": "photography"`.
-- **New pixel icon:** add an ASCII grid to `ICONS` in `js/pixel.js` (letters are colours, `.` is transparent).
+- **Add a project:** append to `data/projects.json`. `category` decides where it shows: `projects` (What I've built) or `outside` (Outside the office). Optional: `image`, `links`.
+- **Move a project between sections:** change its `category`.
+- **Add a role:** append to `data/experience.json` (newest first). Any role whose `period` contains "now" gets the red "current" marker.
+- **Company logos:** `data/logos.json`; they scroll above the Where I've worked timeline.
+- **Name, intro text, links, stats, hero buttons:** `data/site.json`.
+- **Section options** (in `sections`): `label` is the big heading, `nav` the shorter menu text, `intro` the line under the heading, and for project sections `columns` (cards per row on desktop).
 - **New kind of section:** create `js/sections/<name>.js` exporting `render(section, data)`, then register it in `RENDERERS` in `js/main.js`.
 - **Recolour / retype:** `css/tokens.css`.
 - **CV file:** replace `assets/cv.pdf`.
 
 ## Layout
-    index.html               shell only
+    index.html               shell + a watchdog message if the site fails to start
+    _headers                 tells Cloudflare to have browsers check for updated files
     css/tokens.css           colours, fonts (self-hosted), sizes
-    css/base.css             reset, desktop grid, buttons, keycaps, scroll reveal
-    css/components.css       menu bar, hero + monitor, ticker, windows, cards, terminal, about, contact
-    css/cursor.css           pixel-art cursors (pure CSS, no JS)
-    js/main.js               loads data, wraps sections in windows, wires everything up
-    js/window.js             window chrome + the _ □ × buttons
-    js/terminal.js           the typing effect on the CRT
-    js/pixel.js              pixel-art icons from ASCII grids
-    js/chrome.js             menu bar, clock, active-section highlight
-    js/reveal.js             windows "draw in" as you scroll
+    css/base.css             reset, panels, corner brackets, buttons, tags, scroll reveal
+    css/components.css       nav, hero, section headings, cards, experience, contact
+    css/cursor.css           custom cursors (pure CSS, no JS)
+    js/main.js               loads data, builds sections, wires everything up
+    js/plexus.js             the particle network behind the hero
+    js/chrome.js             nav bar, clock, active-section highlight
+    js/reveal.js             blocks rise into place as you scroll
     js/dom.js                safe element helper
     js/sections/*.js         one renderer per section type
     data/*.json              all content
-    assets/fonts/            Silkscreen, VT323, IBM Plex (SIL Open Font License)
+    assets/fonts/            Tektur, Chakra Petch, IBM Plex Sans (SIL Open Font License)
 
 ## Deploy
-Pushing to the GitHub repo redeploys automatically on Cloudflare. When you change CSS or JS, bump the `?v=` number on the links in `index.html` so browsers fetch the new files.
+Pushing to the GitHub repo redeploys automatically on Cloudflare. When you
+change CSS or JS, bump the `?v=` number on the links in `index.html`.

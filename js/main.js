@@ -2,26 +2,42 @@ import { h, pad } from "./dom.js";
 import { render as hero } from "./sections/hero.js";
 import { render as projects } from "./sections/projects.js";
 import { render as experience } from "./sections/experience.js";
-import { render as about } from "./sections/about.js";
 import { render as contact } from "./sections/contact.js";
-import { render as logos } from "./sections/logos.js";
-import { renderMenubar, initNav } from "./chrome.js";
-import { makeWindow, initWindows } from "./window.js";
+import { renderNav, initNav } from "./chrome.js";
 import { initReveal } from "./reveal.js";
 
 /* SECTION REGISTRY
    Each entry in data/site.json -> "sections" has a `type`, looked up here.
    To add a new kind of section: create js/sections/<name>.js exporting
-   render(section, data), import it above, and add it to this object.
-   A renderer returns either a DOM node, or { body, status } where status
-   is a list of short strings for the window's bottom status bar. */
-const RENDERERS = { projects, experience, about, contact, logos };
+   render(section, data), import it above, and add it to this object. */
+const RENDERERS = { projects, experience, contact };
 
 const load = (path) =>
   fetch(path).then((r) => {
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r.json();
   });
+
+// The heading every section gets: big title and an optional intro line.
+function sectionHead(s) {
+  return h("header", { class: "sec-head" },
+    h("h2", { class: "sec-head__title" }, s.label),
+    s.intro ? h("p", { class: "sec-head__intro" }, s.intro) : null);
+}
+
+// Each section is a "band": its top edge has a raised, angle-cut tab
+// carrying the section number, and bands alternate between black and a
+// purple-tinted black so every section reads as its own block.
+// (Shape and colours live in components.css under BANDS.)
+function band(s, num, content) {
+  const n = pad(num);
+  return h("section", { class: `section section--${s.type} band band--${num % 2 ? "alt" : "base"}`, id: s.id },
+    h("div", { class: "band__tab hud", "aria-hidden": "true" },
+      h("span", { class: "band__num" }, n), `// ${s.nav || s.label}`),
+    h("span", { class: "band__accent", "aria-hidden": "true" }),
+    h("span", { class: "band__ghost", "aria-hidden": "true" }, n),
+    h("div", { class: "wrap band__inner" }, sectionHead(s), content));
+}
 
 async function boot() {
   const app = document.getElementById("app");
@@ -34,37 +50,23 @@ async function boot() {
     ]);
     const data = { site, projects: projectList, experience: experienceList, logos: logoList };
 
-    const bar = renderMenubar(site, site.sections);
-    document.getElementById("menubar").replaceChildren(bar.brand, bar.nav, bar.clock);
+    const navEl = document.getElementById("nav");
+    navEl.replaceChildren(renderNav(site, site.sections));
 
-    // Sections marked `banner: true` (the logo ticker) run full width with
-    // no window around them and don't take a number. Everything else is
-    // wrapped in a window: `file` is the title-bar text, `icon` a name from
-    // js/pixel.js, and `variant` ("terminal" or "dialog") changes its style.
-    let num = 0;
-    const sectionNodes = site.sections.map((s) => {
+    const sectionNodes = site.sections.map((s, i) => {
       const renderer = RENDERERS[s.type];
       if (!renderer) { console.warn(`Unknown section type "${s.type}"`); return null; }
-      const out = renderer(s, data);
-      if (s.banner) return h("section", { class: "section section--banner", id: s.id }, out);
-
-      const { body, status } = out instanceof Node ? { body: out } : out;
-      num += 1;
-      const win = makeWindow(
-        { title: s.file || `${s.id}.exe`, icon: s.icon, variant: s.variant, num: pad(num), label: s.label, intro: s.intro },
-        body, status);
-      return h("section", { class: `section wrap${s.variant ? ` section--${s.variant}` : ""}`, id: s.id }, win);
+      return band(s, i + 1, renderer(s, data));
     });
 
     app.replaceChildren(hero(site), ...sectionNodes);
 
-    initNav(bar.nav);
-    initWindows(app);
+    initNav(navEl);
     initReveal();
   } catch (err) {
     console.error(err);
-    app.replaceChildren(h("div", { class: "error" },
-      h("p", { class: "mono" }, "Fatal error: could not load site data."),
+    app.replaceChildren(h("div", { class: "error wrap" },
+      h("p", { class: "hud" }, "Error // could not load site data"),
       h("p", {}, "If you opened index.html by double-clicking, browsers block reading local JSON. Run ",
         h("code", {}, "python3 -m http.server 8000"), " in this folder and visit ",
         h("code", {}, "http://localhost:8000"), ".")));

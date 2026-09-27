@@ -3,8 +3,8 @@
   "handle": "MANO",
   "timezone": "Europe/London",
   "title": "Software & Embedded Systems Engineer",
-  "tagline": "MEng Software Engineering student building embedded and simulation software at Analog Devices, with vehicle dynamics work at HWRacing, a sim racing league, and a telemetry channel on the side.",
-  "location": "Edinburgh, UK",
+  "tagline": "I'm a final year MEng Software Engineering student at Heriot-Watt University, currently interning as an embedded systems engineer at Analog Devices. I enjoy building solutions that solve problems, and I'd love to get in touch with you should you relate :)",
+  "location": "Scotland, UK",
   "email": "manoracing81@gmail.com",
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/manomanikandan/" },
@@ -19,50 +19,21 @@
 
   "hero": {
     "greeting": "Hello,",
+    "sideText": ["Software", "Embedded", "Motorsport"],
     "actions": [
-      { "label": "View my work", "url": "#software", "style": "primary" },
+      { "label": "See what I've built", "url": "#built", "style": "primary" },
       { "label": "Download CV", "url": "assets/cv.pdf" }
     ]
   },
 
-  "terminal": {
-    "boot": [
-      "MANO-BIOS v20.27",
-      "MEMORY TEST ...... 640K OK",
-      "LOADING EMBEDDED.SYS .. OK",
-      "LOADING MOTORSPORT.DRV  OK"
-    ]
-  },
-
-  "about": {
-    "paragraphs": [
-      "I am a final year MEng Software Engineering student at Heriot-Watt University, on track for First Class Honours and currently interning as an embedded systems engineer at Analog Devices. My interests sit right at the crossing point of code and hardware, covering embedded systems, simulation and vehicle dynamics.",
-      "At HWRacing I have worked my way from writing the vehicle control unit's core software to directing team operations, and now to running lap time simulation and setup research in IPG CarMaker. I also spent a summer as a race engineer for Virtualdrivers by TX3, calling strategy trackside in the GPVWC rFactor 2 series.",
-      "Outside the day job, I founded Camber F1, a channel that explains F1 telemetry and vehicle dynamics to anyone curious enough to ask, and I run Assetto Formula Open, a sim racing league I built the server infrastructure and telemetry pipelines for myself."
-    ],
-    "facts": [
-      { "label": "Studying", "value": "MEng Software Engineering" },
-      { "label": "University", "value": "Heriot-Watt, 2027" },
-      { "label": "Based", "value": "Edinburgh" },
-      { "label": "Focus", "value": "Embedded systems / Simulation / Vehicle dynamics" }
-    ],
-    "skills": {
-      "Vehicle Dynamics & Simulation": ["IPG CarMaker", "MoTeC", "Simulink", "MATLAB"],
-      "Programming & Data": ["Python", "C", "Java", "JavaScript", "SQL", "HTML/CSS"],
-      "Systems & Tooling": ["Node.js", "React", "Git", "Socket.io"]
-    }
-  },
-
   "contact": {
-    "blurb": "Whether it's a role, a project or a strong opinion on tyre strategy, my inbox is open."
+    "blurb": "Whether it's a role, a project or a strong opinion on Formula 1, my inbox is open!"
   },
 
   "sections": [
-    { "id": "worked-with", "type": "logos", "label": "Companies I've worked with", "banner": true },
-    { "id": "software",   "type": "projects",   "label": "Software",   "category": "software",   "file": "C:\\MANO\\SOFTWARE",   "icon": "chip", "ext": "bin", "intro": "Embedded systems, simulation and signal-processing work." },
-    { "id": "motorsport", "type": "projects",   "label": "Motorsport", "category": "motorsport", "file": "C:\\MANO\\MOTORSPORT", "icon": "flag", "ext": "lap", "intro": "Race engineering, vehicle dynamics, sim racing and content." },
-    { "id": "experience", "type": "experience", "label": "Experience", "file": "experience.log",  "icon": "term", "variant": "terminal", "intro": "Six roles so far, across embedded software, vehicle dynamics and race engineering." },
-    { "id": "about",      "type": "about",      "label": "About",      "file": "readme.txt",      "icon": "note" },
-    { "id": "contact",    "type": "contact",    "label": "Contact",    "file": "new_message.eml", "icon": "mail", "variant": "dialog" }
+    { "id": "built",   "type": "projects",   "label": "What I've built",    "nav": "Built",   "category": "projects", "columns": 2, "code": "BLT", "intro": "Embedded, simulation and telemetry work, from internship deliverables to my dissertation and my own sim rig." },
+    { "id": "worked",  "type": "experience", "label": "Where I've worked",  "nav": "Worked",  "logosLabel": "Companies I've worked with" },
+    { "id": "outside", "type": "projects",   "label": "Outside the office", "nav": "Outside", "category": "outside",  "columns": 3, "code": "OUT", "intro": "What keeps me busy outside the day job: a sim racing league, a YouTube channel and a design agency." },
+    { "id": "contact", "type": "contact",    "label": "Contact me",         "nav": "Contact" }
   ]
 }

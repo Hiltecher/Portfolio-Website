@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mano | Software &amp; Embedded Engineer</title>
   <meta name="description" content="Portfolio of Mano: software and embedded systems engineering, simulation, and motorsport.">
-  <meta name="theme-color" content="#2230ff">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%230c0c0e' d='M4 0h1v1h1v1h1v1h1v1h1v1H8v1H7v1H6v1H5v1H4V8H3V7H2V6H1V5H0V4h1V3h1V2h1V1h1z'/%3E%3Cpath fill='%232230ff' d='M4 2h1v1h1v1h1v1H6v1H5v1H4V6H3V5H2V4h1V3h1z'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/silkscreen-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=6">
-  <link rel="stylesheet" href="css/base.css?v=6">
-  <link rel="stylesheet" href="css/components.css?v=6">
-  <link rel="stylesheet" href="css/cursor.css?v=6">
+  <meta name="theme-color" content="#07060a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff2d3d' d='M0 0h11l5 5v11H5L0 11z'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/tektur-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css?v=9">
+  <link rel="stylesheet" href="css/base.css?v=9">
+  <link rel="stylesheet" href="css/components.css?v=9">
+  <link rel="stylesheet" href="css/cursor.css?v=9">
 </head>
 <body>
   <!-- Everything below is rendered by js/main.js from data/*.json -->
-  <header class="menubar" id="menubar"></header>
+  <header class="nav" id="nav"></header>
   <main id="app">
-    <p class="boot">C:\&gt; loading<span class="blink">_</span></p>
+    <p class="boot">// Loading<span class="blink">_</span></p>
   </main>
-  <script type="module" src="js/main.js?v=6"></script>
+  <script type="module" src="js/main.js?v=9"></script>
   <script>
     // Watchdog: if the site hasn't started after a few seconds (a script
     // failed to load, or a stale cached copy was used), say so instead of
@@ -28,7 +28,7 @@
     setTimeout(function () {
       var boot = document.querySelector(".boot");
       if (!boot) return;
-      boot.innerHTML = "C:\\&gt; FATAL: failed to start.<br>Try a hard refresh (Ctrl + Shift + R, or Cmd + Shift + R on a Mac)." +
+      boot.innerHTML = "// Failed to start.<br>Try a hard refresh (Ctrl + Shift + R, or Cmd + Shift + R on a Mac)." +
         (location.protocol === "file:" ? "<br>Opened by double-clicking? Run a local server instead (see README)." : "");
     }, 6000);
   </script>

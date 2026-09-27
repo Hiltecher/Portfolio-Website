@@ -1,16 +1,19 @@
 import { h } from "../dom.js";
-import { pixelIcon } from "../pixel.js";
 
-// Contact, drawn as a dialog box.
+const external = (url) => /^https?:|\.pdf$/i.test(url) ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
+// Contact: a panel with the email front and centre, plus a small orbit graphic.
 export function render(section, { site }) {
-  const external = (url) => /^https?:|\.pdf$/i.test(url) ? { target: "_blank", rel: "noopener noreferrer" } : {};
-  return h("div", { class: "dialog" },
-    h("div", { class: "dialog__icon" }, pixelIcon("mail", { scale: 5 })),
-    h("div", {},
-      site.contact?.blurb ? h("p", { class: "dialog__blurb" }, site.contact.blurb) : null,
-      h("a", { class: "dialog__mail", href: `mailto:${site.email}` }, site.email),
-      h("div", { class: "dialog__actions" },
-        h("a", { class: "btn btn--primary", href: `mailto:${site.email}` }, "Send email"),
-        (site.links || []).map((l) => h("a", { class: "btn", href: l.url, ...external(l.url) }, l.label))))
+  return h("div", { class: "contact panel" },
+    h("div", { class: "contact__main" },
+      site.contact?.blurb ? h("p", { class: "contact__blurb" }, site.contact.blurb) : null,
+      h("a", { class: "contact__mail", href: `mailto:${site.email}` }, site.email),
+      h("div", { class: "contact__actions" },
+        h("a", { class: "btn", href: `mailto:${site.email}` }, "Send email", h("span", { class: "btn__arrow", "aria-hidden": "true" }, "→")),
+        (site.links || []).map((l) =>
+          h("a", { class: "btn btn--ghost", href: l.url, ...external(l.url) }, l.label, h("span", { class: "btn__arrow", "aria-hidden": "true" }, "↗"))))),
+    h("div", { class: "orbit", "aria-hidden": "true" },
+      h("span", { class: "orbit__ring" }), h("span", { class: "orbit__ring orbit__ring--2" }),
+      h("span", { class: "orbit__core" }), h("span", { class: "orbit__star" }, h("i"), h("i"), h("i"), h("i")))
   );
 }
