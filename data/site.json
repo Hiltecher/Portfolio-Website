@@ -33,7 +33,7 @@
   },
 
   "sections": [
-    { "id": "built",   "type": "projects",   "label": "What I've built",    "nav": "Built",   "category": "projects", "layout": "list", "intro": "Embedded, simulation and telemetry work, from internship deliverables to my dissertation and my own sim rig." },
+    { "id": "built",   "type": "projects",   "label": "What I've built",    "nav": "Built",   "category": "projects", "layout": "list", "intro": "Embedded, simulation and web work, from internship deliverables to my dissertation, a hackathon build and my league's website." },
     { "id": "worked",  "type": "experience", "label": "Where I've worked",  "nav": "Worked",  "theme": "light", "logosLabel": "Companies I've worked with" },
     { "id": "outside", "type": "projects",   "label": "Outside the office", "nav": "Outside", "category": "outside",  "layout": "grid", "columns": 3, "intro": "What keeps me busy outside the day job: a sim racing league, a YouTube channel and a design agency." },
     { "id": "contact", "type": "contact",    "label": "Contact me",         "nav": "Contact" }
