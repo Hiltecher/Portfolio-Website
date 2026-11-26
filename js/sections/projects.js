@@ -1,31 +1,47 @@
 import { h, pad } from "../dom.js";
 
-const external = (url) => /^https?:/i.test(url) ? { target: "_blank", rel: "noopener noreferrer" } : {};
+const external = (url) => /^https?:|\.pdf$/i.test(url) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
-// One project card. Edit this to change how every card looks.
-function card(p, i, code) {
-  return h("article", { class: "pcard panel" },
-    h("div", { class: "pcard__top" },
-      h("span", { class: "pcard__idx hud" }, `${code}-${pad(i + 1)}`),
-      p.status ? h("span", { class: "pcard__status hud" }, p.status) : null),
-    p.image ? h("div", { class: "pcard__img" }, h("img", { src: p.image, alt: "", loading: "lazy" })) : null,
-    h("h3", { class: "pcard__title" }, p.title),
-    p.role ? h("p", { class: "pcard__role hud" }, [p.role, p.year].filter(Boolean).join("  //  ")) : null,
-    h("p", { class: "pcard__desc" }, p.description),
-    p.tags?.length ? h("div", { class: "pcard__tags" }, p.tags.map((t) => h("span", { class: "tag" }, t))) : null,
-    p.links?.length
-      ? h("div", { class: "pcard__links" }, p.links.map((l) => h("a", { class: "hud", href: l.url, ...external(l.url) }, `${l.label} ↗`)))
-      : null
-  );
+const tags = (p) => p.tags?.length ? h("div", { class: "tags" }, p.tags.map((t) => h("span", { class: "tag" }, t))) : null;
+const links = (p) => p.links?.length
+  ? h("div", { class: "links mono" }, p.links.map((l) => h("a", { href: l.url, ...external(l.url) }, `${l.label} ↗`)))
+  : null;
+
+// "list" layout: one full-width row per project (meta | title | description).
+// An optional `image` sits underneath, spanning the title and text columns.
+function row(p, i) {
+  return h("li", { class: "work__row" },
+    h("div", { class: "work__meta mono" },
+      h("span", {}, pad(i + 1)),
+      p.status ? h("span", {}, p.status) : null,
+      p.year ? h("span", {}, p.year) : null),
+    h("div", { class: "work__head" },
+      h("h3", { class: "work__title" }, p.title),
+      p.role ? h("p", { class: "work__role" }, p.role) : null),
+    h("div", { class: "work__body" }, h("p", {}, p.description), tags(p), links(p)),
+    p.image
+      ? h("figure", { class: "work__media" }, h("img", { src: p.image, alt: p.imageAlt || "", loading: "lazy" }))
+      : null);
+}
+
+// "grid" layout: ruled cells, `columns` across on desktop.
+function cell(p, i) {
+  return h("article", { class: "cell" },
+    h("div", { class: "cell__top mono" }, h("span", {}, pad(i + 1)), p.status ? h("span", {}, p.status) : null),
+    h("h3", { class: "cell__title" }, p.title),
+    p.role ? h("p", { class: "cell__role mono" }, p.role) : null,
+    h("p", { class: "cell__desc" }, p.description),
+    tags(p), links(p));
 }
 
 // Renders every project whose `category` matches the section's `category`.
-// `columns` in the section sets how many cards sit side by side on desktop.
 export function render(section, { projects }) {
   const items = projects.filter((p) => p.category === section.category);
-  const code = section.code || section.id.slice(0, 3).toUpperCase();
-  if (!items.length) return h("p", { class: "hud" }, "Nothing here yet.");
-  const grid = h("div", { class: "pgrid" }, items.map((p, i) => card(p, i, code)));
-  grid.style.setProperty("--cols", section.columns || 2);
-  return grid;
+  if (!items.length) return h("p", { class: "mono" }, "Nothing here yet.");
+  if ((section.layout || "list") === "grid") {
+    const grid = h("div", { class: "cells" }, items.map(cell));
+    grid.style.setProperty("--cols", section.columns || 3);
+    return grid;
+  }
+  return h("ol", { class: "work" }, items.map(row));
 }

@@ -1,6 +1,6 @@
 {
   "name": "Mano",
-  "handle": "MANO",
+  "fullName": "Mano Manikandan",
   "timezone": "Europe/London",
   "title": "Software & Embedded Systems Engineer",
   "tagline": "I'm a final year MEng Software Engineering student at Heriot-Watt University, currently interning as an embedded systems engineer at Analog Devices. I enjoy building solutions that solve problems, and I'd love to get in touch with you should you relate :)",
@@ -11,15 +11,17 @@
     { "label": "YouTube", "url": "https://www.youtube.com/@CamberF1" },
     { "label": "CV (PDF)", "url": "assets/cv.pdf" }
   ],
-  "stats": [
-    { "value": "2027", "label": "MEng graduation" },
-    { "value": "4", "label": "Motorsport roles" },
-    { "value": "2", "label": "Industrial placements" }
-  ],
 
   "hero": {
-    "greeting": "Hello,",
-    "sideText": ["Software", "Embedded", "Motorsport"],
+    "wordmark": "Mano",
+    "figure": "Fig. 01 / Locking onto a noisy 50 Hz signal",
+    "meta": [
+      { "label": "You are now viewing", "value": "The portfolio of Mano Manikandan" },
+      { "label": "Role", "value": "Software & Embedded Systems Engineer" },
+      { "label": "Currently", "value": "Embedded Systems Intern at Analog Devices" },
+      { "label": "Graduating", "value": "MEng Software Engineering, Heriot-Watt, 2027" }
+    ],
+    "introLabel": "About",
     "actions": [
       { "label": "See what I've built", "url": "#built", "style": "primary" },
       { "label": "Download CV", "url": "assets/cv.pdf" }
@@ -31,9 +33,9 @@
   },
 
   "sections": [
-    { "id": "built",   "type": "projects",   "label": "What I've built",    "nav": "Built",   "category": "projects", "columns": 2, "code": "BLT", "intro": "Embedded, simulation and telemetry work, from internship deliverables to my dissertation and my own sim rig." },
-    { "id": "worked",  "type": "experience", "label": "Where I've worked",  "nav": "Worked",  "logosLabel": "Companies I've worked with" },
-    { "id": "outside", "type": "projects",   "label": "Outside the office", "nav": "Outside", "category": "outside",  "columns": 3, "code": "OUT", "intro": "What keeps me busy outside the day job: a sim racing league, a YouTube channel and a design agency." },
+    { "id": "built",   "type": "projects",   "label": "What I've built",    "nav": "Built",   "category": "projects", "layout": "list", "intro": "Embedded, simulation and telemetry work, from internship deliverables to my dissertation and my own sim rig." },
+    { "id": "worked",  "type": "experience", "label": "Where I've worked",  "nav": "Worked",  "theme": "light", "logosLabel": "Companies I've worked with" },
+    { "id": "outside", "type": "projects",   "label": "Outside the office", "nav": "Outside", "category": "outside",  "layout": "grid", "columns": 3, "intro": "What keeps me busy outside the day job: a sim racing league, a YouTube channel and a design agency." },
     { "id": "contact", "type": "contact",    "label": "Contact me",         "nav": "Contact" }
   ]
 }

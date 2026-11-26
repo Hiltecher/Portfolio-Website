@@ -3,7 +3,7 @@ import { render as hero } from "./sections/hero.js";
 import { render as projects } from "./sections/projects.js";
 import { render as experience } from "./sections/experience.js";
 import { render as contact } from "./sections/contact.js";
-import { renderNav, initNav } from "./chrome.js";
+import { renderNav, renderIndex, renderFooter, initNav } from "./chrome.js";
 import { initReveal } from "./reveal.js";
 
 /* SECTION REGISTRY
@@ -18,25 +18,20 @@ const load = (path) =>
     return r.json();
   });
 
-// The heading every section gets: big title and an optional intro line.
-function sectionHead(s) {
-  return h("header", { class: "sec-head" },
-    h("h2", { class: "sec-head__title" }, s.label),
-    s.intro ? h("p", { class: "sec-head__intro" }, s.intro) : null);
-}
-
-// Each section is a "band": its top edge has a raised, angle-cut tab
-// carrying the section number, and bands alternate between black and a
-// purple-tinted black so every section reads as its own block.
-// (Shape and colours live in components.css under BANDS.)
-function band(s, num, content) {
-  const n = pad(num);
-  return h("section", { class: `section section--${s.type} band band--${num % 2 ? "alt" : "base"}`, id: s.id },
-    h("div", { class: "band__tab hud", "aria-hidden": "true" },
-      h("span", { class: "band__num" }, n), `// ${s.nav || s.label}`),
-    h("span", { class: "band__accent", "aria-hidden": "true" }),
-    h("span", { class: "band__ghost", "aria-hidden": "true" }, n),
-    h("div", { class: "wrap band__inner" }, sectionHead(s), content));
+// Every section shares one frame: a small "01 / Label" on the left, the big
+// heading and optional intro on the right, then the section's own content.
+// "theme": "light" in site.json flips a section to black on white.
+function frame(s, num, content) {
+  return h("section", {
+      class: `section section--${s.type}${s.theme === "light" ? " section--light" : ""}`,
+      id: s.id, "aria-labelledby": `${s.id}-title`
+    },
+    h("div", { class: "wrap" },
+      h("header", { class: "sec-head" },
+        h("p", { class: "sec-head__label mono" }, `${pad(num)} / ${s.nav || s.label}`),
+        h("h2", { class: "sec-head__title", id: `${s.id}-title` }, s.label),
+        s.intro ? h("p", { class: "sec-head__intro" }, s.intro) : null),
+      content));
 }
 
 async function boot() {
@@ -51,22 +46,25 @@ async function boot() {
     const data = { site, projects: projectList, experience: experienceList, logos: logoList };
 
     const navEl = document.getElementById("nav");
+    const indexEl = document.getElementById("index");
     navEl.replaceChildren(renderNav(site, site.sections));
+    indexEl?.replaceChildren(...renderIndex(site.sections));
+    document.getElementById("foot")?.replaceChildren(renderFooter(site));
 
     const sectionNodes = site.sections.map((s, i) => {
       const renderer = RENDERERS[s.type];
       if (!renderer) { console.warn(`Unknown section type "${s.type}"`); return null; }
-      return band(s, i + 1, renderer(s, data));
-    });
+      return frame(s, i + 1, renderer(s, data));
+    }).filter(Boolean);
 
-    app.replaceChildren(hero(site), ...sectionNodes);
+    app.replaceChildren(...hero(site), ...sectionNodes);
 
-    initNav(navEl);
+    initNav(navEl, indexEl);
     initReveal();
   } catch (err) {
     console.error(err);
     app.replaceChildren(h("div", { class: "error wrap" },
-      h("p", { class: "hud" }, "Error // could not load site data"),
+      h("p", { class: "mono" }, "Error / could not load site data"),
       h("p", {}, "If you opened index.html by double-clicking, browsers block reading local JSON. Run ",
         h("code", {}, "python3 -m http.server 8000"), " in this folder and visit ",
         h("code", {}, "http://localhost:8000"), ".")));
