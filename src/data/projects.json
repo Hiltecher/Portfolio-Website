@@ -1,0 +1,159 @@
+[
+  {
+    "title": "PLL frequency-tracking benchmark",
+    "category": "projects",
+    "status": "Internship",
+    "year": "2026",
+    "role": "Embedded Systems Intern, Analog Devices",
+    "description": "Building and utilising a frequency tracking algorithm test bench, against synthetic and real grid data for use in an MAX32666 ARM Cortex. Algorithms range from traditional phase locked loops to more lightweight zero crossing detectors.",
+    "tags": [
+      "Simulink",
+      "MATLAB"
+    ],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "ITECH verification pipeline",
+    "category": "projects",
+    "status": "Internship",
+    "year": "2026",
+    "role": "Embedded Systems Intern, Analog Devices",
+    "description": "A command-line pipeline that checks captured test data against what was actually requested from shared bench equipment. Tests are defined in one specification file each, with the instrument scripts generated from it by fixed rules rather than written by hand. The runner reads every setting back from the instrument, writes a settings log, and the pipeline rejects any capture without a valid log. Includes waveform, frequency and harmonic checks, and a simulated instrument so the runner can be unit tested without hardware.",
+    "tags": [
+      "Test automation",
+      "Instrument control",
+      "Verification",
+      "Signal analysis"
+    ],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "Automotive Simulation Framework",
+    "category": "projects",
+    "status": "Dissertation",
+    "year": "2025 to 2026",
+    "role": "Sole developer, MEng Honours Project",
+    "description": "An interface built on the CARLA engine to stress test road and vehicle safety standards. The framework is aimed at bringing simulation software into real world safety verification in order to provide an additional layer of analysis during complex road marshalling decisions.",
+    "tags": [
+      "CARLA",
+      "Python"
+    ],
+    "image": "",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Hiltecher/carla-ufsi"
+      }
+    ]
+  },
+  {
+    "title": "Poseidon",
+    "category": "projects",
+    "status": "Hackathon",
+    "year": "2026",
+    "role": "Team of four, HackTheBurgh",
+    "description": "A live ship-tracking tool that flags vessels going dark on AIS while nearby traffic keeps reporting, giving analysts a shortlist of candidates, a risk estimate for each ship, a replay of the picture and a shared workspace. I built the AI briefing feature (a Gemini summary that correlates ships, with an optional ElevenLabs voiceover, plus its panel in the React app) and a stress and failure test suite for the ingest pipeline and gap detector.",
+    "tags": [
+      "Python",
+      "React",
+      "TimescaleDB",
+      "Gemini"
+    ],
+    "image": "",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Hamish-MarshallDawson/Poseidon"
+      }
+    ]
+  },
+  {
+    "title": "Assetto Formula Open website",
+    "category": "projects",
+    "status": "Personal project",
+    "year": "2025 to now",
+    "role": "Sole developer",
+    "description": "The website for my sim racing league: standings, results, calendar, driver and team profiles, ELO ratings and a news section fed from Discord. It's a static Astro site that rebuilds from the league's Google Sheets, including an ELO replay that only shows rank movement once it reproduces the sheet's ratings exactly.",
+    "tags": [
+      "TypeScript",
+      "Astro",
+      "Tailwind",
+      "Cloudflare"
+    ],
+    "image": "",
+    "links": [
+      {
+        "label": "Live site",
+        "url": "https://afoleague.uk"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Hiltecher/afowebsite"
+      }
+    ]
+  },
+  {
+    "title": "Curve-fitting library block",
+    "category": "projects",
+    "status": "Internship",
+    "year": "2024",
+    "role": "Embedded Systems Intern, Analog Devices",
+    "description": "Designed a curve fitting algorithm in MATLAB and Simulink for fitting lines of best fit across very large datasets, then shipped it as a predefined block in the company's standard Simulink library. I also optimised the surrounding compiler pipeline to cut runtime while keeping accuracy intact.",
+    "tags": [
+      "MATLAB",
+      "Simulink"
+    ],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "Assetto Formula Open",
+    "category": "outside",
+    "status": "Since 2023",
+    "year": "2023 to now",
+    "role": "Founder and Technical Director",
+    "description": "A sim racing league I founded on the basis of competitive sim racing on Assetto Corsa. The league was designed primarily as a use case for more casual projects, such as telemetry analysis applications and discord automation bots.",
+    "tags": [
+      "Sim racing",
+      "Telemetry"
+    ],
+    "image": "",
+    "links": []
+  },
+  {
+    "title": "Camber F1",
+    "category": "outside",
+    "status": "Since 2020",
+    "year": "2020 to now",
+    "role": "Founder",
+    "description": "A YouTube channel that turns complex F1 terms and technical concepts into breakdowns anyone can follow. It has grown to over seven hundred subscribers with an average of a thousand views a video, and a Discord community with over 500 members.",
+    "tags": [
+      "YouTube",
+      "Content"
+    ],
+    "image": "",
+    "links": [
+      {
+        "label": "Channel",
+        "url": "https://www.youtube.com/@CamberF1"
+      }
+    ]
+  },
+  {
+    "title": "Maadu Media",
+    "category": "outside",
+    "status": "Since 2025",
+    "year": "2025 to now",
+    "role": "Founder and Lead Content Producer",
+    "description": "A graphic design and consulting agency I founded to help individuals and businesses build their brands. I handle the content strategy, design and video production, and look after the client relationship and project management from the first brief through to delivery.",
+    "tags": [
+      "Graphic design",
+      "Branding",
+      "Video"
+    ],
+    "image": "",
+    "links": []
+  }
+]

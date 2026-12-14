@@ -1,60 +1,29 @@
 # Portfolio
 
-Plain HTML / CSS / JS. No build step. All content lives in `data/`.
+Vite + React + TypeScript + Tailwind v4. Motion: GSAP (ScrollTrigger) and Lenis smooth scroll.
+Design: near-black with one neon accent (`--color-volt` in `src/index.css`), huge display type
+(Bricolage Grotesque), IBM Plex Mono labels, loader, custom cursor, scroll-scrubbed text, magnetic contact link.
+Motion is reduced or skipped when the visitor has `prefers-reduced-motion` set; the custom cursor only runs on mouse devices.
 
-Design: black and white, editorial, inspired by Palantir's Gotham page.
-One type family (IBM Plex): Sans for everything you read, Mono for small
-labels, big headings in the light weight with tight tracking. No accent
-colour; emphasis comes from size, weight and space. The hero is a giant
-wordmark over a thin oscilloscope trace, and one section ("theme": "light")
-flips to black on white to break up the page.
+## Run
+    npm install
+    npm run dev       # http://localhost:5173
+    npm run build     # outputs to dist/
 
-## Preview locally
-Browsers block reading JSON from `file://`, so run a tiny server in this folder:
+## Content
+All content is in `src/data/*.json`:
+- `site.json`: name, tagline, email, links, hero meta and buttons, contact blurb
+- `projects.json`: `category` is `projects` (Selected work) or `outside` (Outside the office)
+- `experience.json`: newest first
+- `logos.json`: marquee logos (files in `public/assets/logos`)
+- CV: replace `public/assets/cv.pdf`. Link preview image: `public/assets/og.png`
 
-    python3 -m http.server 8000
+## Structure
+    src/App.tsx              page order, loader -> hero handoff
+    src/lib/motion.ts        GSAP/Lenis setup, reduced-motion helpers
+    src/components/          Loader, Cursor, Nav, Hero, About, Projects, Experience, Outside, Contact
+    src/index.css            theme tokens (colours, fonts) and global styles
 
-(Windows without python3 on PATH: try `py -m http.server 8000`.)
-
-then open http://localhost:8000 . If you've viewed an older version, do a
-hard refresh (Ctrl + Shift + R) the first time.
-
-## Page order
-Hero (meta columns + giant name), then the About intro (`tagline` in
-site.json), then the `sections` array in `data/site.json` in order:
-What I've built, Where I've worked, Outside the office, Contact me.
-Reorder the array to reorder the page; nav links, the side index and the
-01 / 02 numbering follow.
-
-## Common edits
-- **Add a project:** append to `data/projects.json`. `category` decides where it shows: `projects` (What I've built) or `outside` (Outside the office). Optional: `image` (+ `imageAlt`), `links`.
-- **Move a project between sections:** change its `category`.
-- **Add a role:** append to `data/experience.json` (newest first). Any role whose `period` contains "now" gets the "Current" marker.
-- **Company logos:** `data/logos.json` (white PNGs; they're inverted automatically on the light section).
-- **Name, intro text, links, hero buttons:** `data/site.json`.
-- **Hero:** `hero.wordmark` (the giant word), `hero.meta` (the four label/value columns), `hero.figure` (the small caption above the name), `hero.actions` (buttons under the intro).
-- **Section options** (in `sections`): `label` is the big heading, `nav` the shorter menu text, `intro` the line under the heading, `theme: "light"` for black on white, and for project sections `layout` (`list` rows or `grid` cells) and `columns` (grid only).
-- **New kind of section:** create `js/sections/<name>.js` exporting `render(section, data)`, then register it in `RENDERERS` in `js/main.js`.
-- **Recolour / retype / spacing:** `css/tokens.css`.
-- **CV file:** replace `assets/cv.pdf`.
-- **Link preview image:** `assets/og.png` (1200 x 630).
-
-## Layout
-    index.html               shell, meta/link-preview tags, watchdog message if the site fails to start
-    _headers                 tells Cloudflare to have browsers check for updated files
-    robots.txt, sitemap.xml  for search engines
-    css/tokens.css           colours, fonts (self-hosted), sizes, the shared column grid
-    css/base.css             reset, labels, buttons, tags, scroll reveal
-    css/components.css       nav, side index, hero, sections, work rows, cells, experience, contact, footer
-    js/main.js               loads data, builds sections, wires everything up
-    js/signal.js             the oscilloscope trace behind the hero
-    js/chrome.js             nav bar, clock, side index, footer, active-section highlight
-    js/reveal.js             blocks rise into place as you scroll
-    js/dom.js                safe element helper
-    js/sections/*.js         one renderer per section type
-    data/*.json              all content
-    assets/fonts/            IBM Plex Sans and Mono (SIL Open Font License)
-
-## Deploy
-Pushing to the GitHub repo redeploys automatically on Cloudflare. When you
-change CSS or JS, bump the `?v=` number on the links in `index.html`.
+## Deploy (Cloudflare)
+The site now needs a build step. In the Cloudflare project settings use:
+build command `npm run build`, output directory `dist`.
