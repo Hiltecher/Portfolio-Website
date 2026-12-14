@@ -5,7 +5,7 @@ export function SplitChars({ text, className = "", as: Tag = "span" }: { text: s
   return (
     <Tag className={className} aria-label={text}>
       {text.split(" ").map((word, w) => (
-        <span key={w} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em] mr-[0.22em] last:mr-0">
+        <span key={w} aria-hidden className="inline-block whitespace-nowrap overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em] mr-[0.22em] last:mr-0">
           {word.split("").map((c, i) => (
             <span key={i} data-char className="inline-block will-change-transform">{c}</span>
           ))}

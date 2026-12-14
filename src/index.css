@@ -44,6 +44,20 @@ html.lenis, html.lenis body { height: auto; }
   background-image: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px);
 }
 
+/* Project illustrations (units are SVG user units) */
+@keyframes art-slide-a { to { transform: translateX(130px); } }
+@keyframes art-slide-b { to { transform: translateX(52px); } }
+@keyframes art-road { to { stroke-dashoffset: 30; } }
+@keyframes art-dash { to { stroke-dashoffset: -36; } }
+@keyframes art-sweep { to { transform: rotate(360deg); } }
+@keyframes art-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.art-slide-a { animation: art-slide-a 5s linear infinite; }
+.art-slide-b { animation: art-slide-b 2.6s linear infinite; }
+.art-road { animation: art-road 1s linear infinite; }
+.art-dash { animation: art-dash 1.6s linear infinite; }
+.art-sweep { animation: art-sweep 4.5s linear infinite; }
+.art-pulse, .art-blink { animation: art-pulse 1.8s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
+  .marquee-track, .art-slide-a, .art-slide-b, .art-road, .art-dash, .art-sweep, .art-pulse, .art-blink { animation: none; }
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { gsap, scrollToTarget } from "../lib/motion";
 import { site } from "../lib/data";
 import { SplitChars } from "./Split";
-import workstation from "../img/web/workstation.webp";
+import banner from "../img/web/newbanner.webp";
 
 export default function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null);
@@ -35,19 +35,19 @@ export default function Hero({ ready }: { ready: boolean }) {
   };
 
   return (
-    <section id="top" ref={root} className="relative min-h-svh flex flex-col justify-end px-6 md:px-10 pt-28 pb-10 overflow-hidden">
-      {/* The desk, bleeding in from the right and fading into the page */}
-      <img
-        src={workstation}
-        alt=""
+    <section id="top" ref={root} className="relative min-h-svh flex flex-col justify-start px-6 md:px-10 pt-28 pb-10 overflow-hidden">
+      {/* Night-city banner, anchored right so the face stays clear of the name, fading into the page */}
+      <div
         aria-hidden
         data-parallax-bg
-        className="absolute right-0 top-0 h-[85%] w-full md:w-[62%] object-cover object-[50%_35%] opacity-35 grayscale-[35%] contrast-110 pointer-events-none [mask-image:linear-gradient(to_left,black_30%,transparent_95%),linear-gradient(to_bottom,black_55%,transparent)] [mask-composite:intersect]"
-      />
+        className="absolute right-0 top-0 h-[52svh] md:h-[58%] w-full md:w-[68%] bg-volt opacity-60 pointer-events-none [mask-image:linear-gradient(to_left,black_35%,transparent_98%),linear-gradient(to_bottom,black_65%,transparent)] [mask-composite:intersect]"
+      >
+        <img src={banner} alt="" className="size-full object-cover object-[55%_70%] grayscale contrast-125 mix-blend-multiply" />
+      </div>
       <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "64px 64px" }} />
       <div className="absolute -right-40 -top-40 size-[60vw] rounded-full bg-volt/10 blur-[120px] pointer-events-none" />
 
-      <div data-fade className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10 md:mb-16 border-t border-line pt-5">
+      <div data-fade className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-line pt-5">
         {site.hero.meta.map((m) => (
           <div key={m.label}>
             <div className="label mb-2">{m.label}</div>
@@ -56,7 +56,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         ))}
       </div>
 
-      <h1 data-parallax className="font-display font-extrabold uppercase leading-[0.82] tracking-tighter text-[13.5vw] mb-8">
+      <h1 data-parallax className="font-display font-extrabold uppercase leading-[0.82] tracking-tighter text-[11.5vw] md:text-[13.5vw] mt-auto pt-16 mb-8">
         <SplitChars text="Mano" className="block" />
         <SplitChars text="Manikandan" className="block text-volt" />
       </h1>
