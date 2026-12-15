@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { gsap, scrollToTarget } from "../lib/motion";
 import { site } from "../lib/data";
 import { SplitChars } from "./Split";
@@ -7,9 +7,14 @@ import banner from "../img/web/newbanner.webp";
 export default function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (!ready) return;
+  // Layout effect so the name is hidden before the first paint, not just once the loader has gone
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
+      if (!ready) {
+        gsap.set("[data-char]", { yPercent: 115, rotate: 4 });
+        gsap.set("[data-fade]", { opacity: 0, y: 24 });
+        return;
+      }
       gsap.from("[data-char]", { yPercent: 115, rotate: 4, duration: 1.1, stagger: 0.03, ease: "power4.out" });
       gsap.from("[data-fade]", { opacity: 0, y: 24, duration: 0.9, stagger: 0.1, delay: 0.5, ease: "power3.out" });
       gsap.to("[data-parallax-bg]", {
