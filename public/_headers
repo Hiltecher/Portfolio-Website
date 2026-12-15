@@ -1,0 +1,8 @@
+/
+  Link: </index.md>; rel="alternate"; type="text/markdown"
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
+  Link: </sitemap.xml>; rel="sitemap"; type="application/xml"
+  Vary: Accept
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8

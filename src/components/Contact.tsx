@@ -31,10 +31,9 @@ export default function Contact() {
   return (
     <section ref={root} id="contact" className="relative px-6 md:px-10 pt-32 md:pt-48 pb-10 min-h-svh flex flex-col justify-between">
       <div>
-        <div className="label mb-8">/ Contact</div>
-        <h2 className="font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[17vw] md:text-[13vw]">
-          <span className="block overflow-hidden"><span data-line className="block">Let's</span></span>
-          <span className="block overflow-hidden"><span data-line className="block text-volt">talk.</span></span>
+        <h2 className="font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[13vw] md:text-[8.5vw]">
+          <span className="block overflow-hidden"><span data-line className="block">Let's grab</span></span>
+          <span className="block overflow-hidden"><span data-line className="block text-volt">a coffee.</span></span>
         </h2>
         <p className="text-bone/70 text-lg max-w-md mt-8">{site.contact.blurb}</p>
       </div>

@@ -47,15 +47,6 @@ export default function Hero({ ready }: { ready: boolean }) {
       <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "64px 64px" }} />
       <div className="absolute -right-40 -top-40 size-[60vw] rounded-full bg-volt/10 blur-[120px] pointer-events-none" />
 
-      <div data-fade className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-line pt-5">
-        {site.hero.meta.map((m) => (
-          <div key={m.label}>
-            <div className="label mb-2">{m.label}</div>
-            <div className="text-sm md:text-base leading-snug">{m.value}</div>
-          </div>
-        ))}
-      </div>
-
       <h1 data-parallax className="font-display font-extrabold uppercase leading-[0.82] tracking-tighter text-[11.5vw] md:text-[13.5vw] mt-auto pt-16 mb-8">
         <SplitChars text="Mano" className="block" />
         <SplitChars text="Manikandan" className="block text-volt" />
@@ -69,12 +60,12 @@ export default function Hero({ ready }: { ready: boolean }) {
               key={a.label}
               href={a.url}
               onClick={(e) => go(e, a.url)}
-              {...(a.url.endsWith(".pdf") ? { download: true } : {})}
+              {...(a.url.endsWith(".pdf") ? { download: true } : a.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={`rounded-full px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors ${
                 i === 0 ? "bg-volt text-black hover:bg-bone" : "border border-bone/40 hover:bg-bone hover:text-black"
               }`}
             >
-              {a.label}
+              {a.label}{a.url.startsWith("http") ? " ↗" : ""}
             </a>
           ))}
         </div>

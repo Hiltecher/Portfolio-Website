@@ -25,7 +25,6 @@ export default function Experience() {
     <section ref={root} id="experience" className="bg-bone text-black px-6 md:px-10 py-24 md:py-40">
       <div className="grid md:grid-cols-[1fr_1.4fr] gap-16">
         <div className="md:sticky md:top-28 self-start">
-          <div className="label !text-black/50 mb-6">/ Experience</div>
           <h2 className="font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[16vw] md:text-[8vw]">Where I've worked</h2>
         </div>
 

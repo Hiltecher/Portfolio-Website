@@ -37,6 +37,8 @@ export default function Photo({ src, alt, className = "", imgClassName = "", rev
     return () => ctx.revert();
   }, [reveal, parallax]);
 
+  // Overhang just enough for the drift, so the top of the picture is never cropped at rest
+  const over = Math.ceil(parallax * 1.25);
   return (
     <div ref={frame} className={`relative overflow-hidden ${className}`}>
       <img
@@ -45,7 +47,8 @@ export default function Photo({ src, alt, className = "", imgClassName = "", rev
         alt={alt}
         loading="lazy"
         decoding="async"
-        className={`absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover ${imgClassName}`}
+        style={{ top: `-${over}%`, height: `${100 + over * 2}%` }}
+        className={`absolute inset-x-0 w-full object-cover ${imgClassName}`}
       />
     </div>
   );

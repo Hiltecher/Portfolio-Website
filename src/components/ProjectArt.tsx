@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MONZA, fit, smooth, toPath } from "../lib/circuits";
 
 /* Backdrop artwork for each project's drop-down. 900x300, no text, hairline strokes, one lime motif that moves.
    The artwork lives in the right-hand ~60% so the left can fade out behind the copy. */
@@ -23,9 +24,11 @@ const range = (a: number, b: number, step: number) => {
   return out;
 };
 
-function Frame({ children, label }: { children: ReactNode; label: string }) {
+/* Each piece was drawn in the right-hand part of a 900x300 sheet. `cx` is where its content is centred, so the frame can
+   show a 570-wide window around it and keep the artwork in the middle of the card. */
+function Frame({ children, label, cx }: { children: ReactNode; label: string; cx: number }) {
   return (
-    <svg viewBox="0 0 900 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label={label} className="block h-full w-full">
+    <svg viewBox={`${cx - 285} 0 570 300`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={label} className="block h-full w-full">
       {children}
     </svg>
   );
@@ -38,7 +41,7 @@ function Pll() {
   const noisy = (x: number) => clean(x) + 9 * sin((x / P) * TAU * 7) + 5 * sin((x / P) * TAU * 13 + 1);
   const settle = (x: number) => 252 - 30 * Math.exp(-(x - 340) / 110) * cos((x - 340) / 38);
   return (
-    <Frame label="A scope view of a noisy signal, the clean sine recovered from it, and the frequency estimate settling to lock">
+    <Frame cx={605} label="A scope view of a noisy signal, the clean sine recovered from it, and the frequency estimate settling to lock">
       {range(340, 880, 52).map((x) => (
         <line key={x} x1={x} x2={x} y1="20" y2="280" stroke={FAINT} strokeWidth="1" />
       ))}
@@ -60,7 +63,7 @@ function Pll() {
 /* 2. ITECH pipeline: a bench instrument front panel with a verified read-back */
 function Bench() {
   return (
-    <Frame label="A bench instrument front panel with a waveform on screen and a verified tick">
+    <Frame cx={621} label="A bench instrument front panel with a waveform on screen and a verified tick">
       <rect x="380" y="30" width="460" height="240" rx="16" stroke={GREY} {...base} />
       <rect x="402" y="52" width="260" height="140" rx="6" stroke={FAINT} {...base} />
       {range(1, 4, 1).map((k) => (
@@ -101,7 +104,7 @@ function Bench() {
 /* 3. Automotive simulation: a car, its sensor cone, and detected objects on a three-lane road */
 function Road() {
   return (
-    <Frame label="A car with a sensor cone detecting objects ahead on a three-lane road">
+    <Frame cx={615} label="A car with a sensor cone detecting objects ahead on a three-lane road">
       <line x1="330" x2="900" y1="60" y2="60" stroke={GREY} {...base} strokeWidth={1.2} />
       <line x1="330" x2="900" y1="240" y2="240" stroke={GREY} {...base} strokeWidth={1.2} />
       {[120, 180].map((y) => (
@@ -134,7 +137,7 @@ function Radar() {
   ];
   const [dx, dy] = at(135, 85);
   return (
-    <Frame label="A radar over vessels with short tracks, with one vessel gone dark">
+    <Frame cx={640} label="A radar over vessels with short tracks, with one vessel gone dark">
       {[32, 64, 97, 130].map((r) => (
         <circle key={r} cx={cx} cy={cy} r={r} stroke={FAINT} {...base} strokeWidth={1} />
       ))}
@@ -168,19 +171,23 @@ function Radar() {
   );
 }
 
-/* 5. AFO website: a circuit with a racing line, sector markers and a speed trace */
+/* 5. AFO website: a simplified Monza with a racing line, sector markers and a speed trace */
+const monza = fit(smooth(MONZA, 10), 26, 40, 108, 62); // laid out in the 0..160 space the group below scales up by 2.4
+const monzaPath = toPath(monza);
+const sector = (i: number) => monza[Math.floor((monza.length * i) / 100)];
+
 function Circuit() {
-  const track = "M44 112 L96 112 C122 112 134 96 128 78 C122 60 98 64 90 52 C82 40 94 30 74 30 L52 30 C34 30 26 48 36 66 C43 80 30 92 34 104 C36 109 40 112 44 112 Z";
   const ne = { vectorEffect: "non-scaling-stroke" } as const;
+  const start = monza[Math.floor(monza.length * 0.04)];
   return (
-    <Frame label="A race circuit with a highlighted racing line, sector markers and a speed trace">
-      <g transform="translate(448 -35) scale(2.4)">
-        <path d={track} fill="none" stroke="#2c2c2c" strokeWidth="18" strokeLinejoin="round" {...ne} />
-        <path d={track} fill="none" stroke="#0a0a0a" strokeWidth="16" strokeLinejoin="round" {...ne} />
-        <path d={track} fill="none" stroke={LIME} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="10 8" className="art-dash" {...ne} />
-        <path d="M70 104 V120" stroke={BONE} strokeWidth="2.5" strokeLinecap="round" {...ne} />
-        {[[128, 78], [74, 30], [34, 104]].map(([x, y]) => (
-          <circle key={`${x}${y}`} cx={x} cy={y} r="1.8" fill={LIME} opacity="0.8" />
+    <Frame cx={610} label="A simplified outline of Monza with a highlighted racing line, sector markers and a speed trace">
+      <g transform="translate(448 -20) scale(2.4)">
+        <path d={monzaPath} fill="none" stroke="#2c2c2c" strokeWidth="14" strokeLinejoin="round" {...ne} />
+        <path d={monzaPath} fill="none" stroke="#0a0a0a" strokeWidth="12" strokeLinejoin="round" {...ne} />
+        <path d={monzaPath} fill="none" stroke={LIME} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="10 8" className="art-dash" {...ne} />
+        <path d={`M${start[0]} ${start[1] - 6} V${start[1] + 6}`} stroke={BONE} strokeWidth="2.5" strokeLinecap="round" {...ne} />
+        {[28, 52, 76].map((i) => (
+          <circle key={i} cx={sector(i)[0]} cy={sector(i)[1]} r="1.8" fill={LIME} opacity="0.8" />
         ))}
       </g>
       <line x1="340" x2="880" y1="272" y2="272" stroke={FAINT} strokeWidth="1" />

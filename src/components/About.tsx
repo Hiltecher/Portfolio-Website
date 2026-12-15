@@ -7,9 +7,9 @@ import hackathon from "../img/web/hackathon.webp";
 
 const stats = [
   { n: "MEng", l: "Software Engineering, Heriot-Watt" },
-  { n: "2x", l: "Analog Devices embedded internships" },
-  { n: "500+", l: "Discord community members" },
-  { n: "700+", l: "YouTube subscribers" },
+  { n: "3x", l: "Internships in industry" },
+  { n: "1st", l: "Class grade dissertation" },
+  { n: "1", l: "Hackathon attended" },
 ];
 
 export default function About() {
@@ -40,7 +40,6 @@ export default function About() {
 
   return (
     <section ref={root} id="about" className="px-6 md:px-10 py-32 md:py-48">
-      <div className="label mb-10">/ About</div>
       <div className="grid md:grid-cols-[1fr_26vw] gap-12 md:gap-16 items-start">
         <div data-about-text>
           <SplitWords text={site.tagline} className="font-display font-semibold tracking-tight leading-[1.08] text-[7vw] md:text-[3.2vw]" />
@@ -50,8 +49,8 @@ export default function About() {
             src={hackathon}
             alt="Mano at HackTheBurgh holding a laptop running the Poseidon ship-tracking app"
             className="aspect-[4/5] bg-volt group"
-            imgClassName="object-[50%_25%] grayscale contrast-125 mix-blend-multiply transition-[filter] duration-500 group-hover:grayscale-0 group-hover:mix-blend-normal"
-            parallax={6}
+            imgClassName="object-top grayscale contrast-125 mix-blend-multiply transition-[filter] duration-500 group-hover:grayscale-0 group-hover:mix-blend-normal"
+            parallax={4}
           />
           <figcaption className="label mt-3 flex justify-between"><span>Mano</span><span>Scotland, UK</span></figcaption>
         </figure>
@@ -60,7 +59,7 @@ export default function About() {
         {stats.map((s) => (
           <div key={s.l} data-stat className="bg-ink p-6 md:p-8">
             <div className="font-display font-extrabold text-5xl md:text-6xl tracking-tighter text-volt">{s.n}</div>
-            <div className="label mt-3 normal-case tracking-normal text-sm">{s.l}</div>
+            <div className="mt-4 text-xl md:text-2xl font-medium leading-tight tracking-tight text-bone">{s.l}</div>
           </div>
         ))}
       </div>

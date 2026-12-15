@@ -1,0 +1,9 @@
+# Mano Manikandan
+
+> Software & Embedded Systems Engineer based in Scotland, UK. Portfolio of embedded, simulation and web projects.
+
+- [Portfolio as markdown](https://manomanikandan.dev/index.md): the whole site in one page
+- [CV (PDF)](https://manomanikandan.dev/assets/cv.pdf)
+- [GitHub](https://github.com/Hiltecher)
+- [LinkedIn](https://www.linkedin.com/in/manomanikandan/)
+- [YouTube](https://www.youtube.com/@CamberF1)

@@ -61,3 +61,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .art-slide-a, .art-slide-b, .art-road, .art-dash, .art-sweep, .art-pulse, .art-blink { animation: none; }
 }
+
+/* Loader boot log: lines appear as the tracker reaches each stage */
+.loader-log { opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .3s; }
+.loader-log.is-on { opacity: 1; transform: none; }

@@ -1,0 +1,8 @@
+[
+  { "group": "Languages", "items": ["C", "C++", "Python", "Java", "JavaScript", "TypeScript", "SQL", "HTML5", "CSS"] },
+  { "group": "Embedded & simulation", "items": ["Embedded systems", "ARM Cortex (MAX32666)", "Simulink", "MATLAB", "Algorithm design", "Signal analysis", "Instrument control", "Test automation", "Verification", "CARLA", "IPG CarMaker"] },
+  { "group": "Web & data", "items": ["Web development", "React", "Astro", "Tailwind", "Cloudflare", "MySQL", "TimescaleDB", "Gemini", "ElevenLabs", "Discord bots"] },
+  { "group": "Motorsport engineering", "items": ["Vehicle dynamics", "Telemetry analysis", "MoTeC", "Race simulation", "Race strategy"] },
+  { "group": "Engineering practice", "items": ["Software architecture", "Software documentation", "Software project management"] },
+  { "group": "Design & media", "items": ["Adobe Illustrator", "Adobe Photoshop", "Video editing", "Graphic design", "Branding & identity", "Logo design"] }
+]

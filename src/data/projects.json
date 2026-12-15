@@ -120,7 +120,13 @@
       "Telemetry"
     ],
     "image": "",
-    "links": []
+    "links": [
+      {
+        "label": "Website",
+        "url": "https://afoleague.uk"
+      }
+    ],
+    "shot": "afo"
   },
   {
     "title": "Camber F1",
@@ -139,7 +145,8 @@
         "label": "Channel",
         "url": "https://www.youtube.com/@CamberF1"
       }
-    ]
+    ],
+    "shot": "camber"
   },
   {
     "title": "Maadu Media",
@@ -154,6 +161,7 @@
       "Video"
     ],
     "image": "",
-    "links": []
+    "links": [],
+    "shot": "maadu"
   }
 ]
