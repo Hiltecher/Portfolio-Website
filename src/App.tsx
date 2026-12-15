@@ -7,6 +7,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
 import Toolkit from "./components/Toolkit";
+import LogoStrip from "./components/LogoStrip";
 import Experience from "./components/Experience";
 import Outside from "./components/Outside";
 import Contact from "./components/Contact";
@@ -39,6 +40,7 @@ export default function App() {
         <About />
         <Projects />
         <Toolkit />
+        <LogoStrip />
         <Experience />
         <Outside />
         <Contact />

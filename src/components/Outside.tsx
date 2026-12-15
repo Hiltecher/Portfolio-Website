@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "../lib/motion";
-import { projects, logos } from "../lib/data";
+import { projects } from "../lib/data";
 import desktop from "../img/web/desktop.webp";
 
 const list = projects.filter((p) => p.category === "outside");
@@ -80,14 +80,6 @@ export default function Outside() {
           );
         })}
       </ul>
-
-      <div className="mt-28 border-y border-line py-8 overflow-hidden" aria-label="Companies and teams I've worked with">
-        <div className="marquee-track items-center" style={{ ["--dur" as string]: "28s" }}>
-          {[...logos, ...logos, ...logos, ...logos].map((l, i) => (
-            <img key={i} src={l.image} alt={i < logos.length ? l.name : ""} aria-hidden={i >= logos.length} className="h-10 md:h-14 w-auto mx-10 md:mx-16 opacity-60 hover:opacity-100 transition-opacity object-contain" />
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
