@@ -28,11 +28,11 @@ export default function Nav() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-3 md:px-7 py-2 mix-blend-difference text-white">
       <a href="#top" onClick={(e) => go(e, "#top")} className="font-display font-bold tracking-tight text-lg px-3 py-3 -my-1">
-        Mano<span className="text-volt">.</span>
+        Mano<span className="text-accent">.</span>
       </a>
       <nav className="hidden md:flex gap-1 font-mono text-xs uppercase tracking-widest" aria-label="Primary">
         {links.map((l) => (
-          <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} className="px-5 py-4 rounded-full hover:text-volt hover:bg-white/10 focus-visible:bg-white/10 transition-colors">
+          <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} className="px-5 py-4 rounded-full hover:text-accent hover:bg-white/10 focus-visible:bg-white/10 transition-colors">
             {l.label}
           </a>
         ))}

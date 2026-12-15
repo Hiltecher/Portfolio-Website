@@ -30,7 +30,7 @@ export default function Cursor() {
       if (text.current) text.current.textContent = label;
       gsap.to(ring.current, {
         scale: kind === "view" ? 2.6 : kind === "link" ? 1.7 : 1,
-        backgroundColor: kind === "view" ? "#c8ff2e" : "rgba(200,255,46,0)",
+        backgroundColor: kind === "view" ? "#ff3e62" : "rgba(255,62,98,0)",
         duration: 0.3,
         overwrite: "auto",
       });
@@ -52,10 +52,10 @@ export default function Cursor() {
   if (!finePointer()) return null;
   return (
     <>
-      <div ref={ring} className="fixed top-0 left-0 z-[90] pointer-events-none size-10 rounded-full border border-volt flex items-center justify-center">
+      <div ref={ring} className="fixed top-0 left-0 z-[90] pointer-events-none size-10 rounded-full border border-accent flex items-center justify-center">
         <span ref={text} className="font-mono text-[0.28rem] uppercase text-black opacity-0 whitespace-nowrap" />
       </div>
-      <div ref={dot} className="fixed top-0 left-0 z-[91] pointer-events-none size-1.5 rounded-full bg-volt" />
+      <div ref={dot} className="fixed top-0 left-0 z-[91] pointer-events-none size-1.5 rounded-full bg-accent" />
     </>
   );
 }

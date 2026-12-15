@@ -3,7 +3,7 @@ import { MONZA, fit, smooth, toPath } from "../lib/circuits";
 
 /* Backdrop artwork for each project's drop-down. 900x300, no text, hairline strokes, one lime motif that moves.
    The artwork lives in the right-hand ~60% so the left can fade out behind the copy. */
-const LIME = "#c8ff2e";
+const ACCENT = "#ff3e62";
 const GREY = "#5a5a5a";
 const FAINT = "#2a2a2a";
 const BONE = "#f2f2ee";
@@ -50,12 +50,12 @@ function Pll() {
       ))}
       <g className="art-slide-a">
         <path d={wave(330 - P, 900 + P, noisy)} stroke={GREY} {...base} strokeWidth={1} />
-        <path d={wave(330 - P, 900 + P, clean)} stroke={LIME} {...base} strokeWidth={2.2} />
+        <path d={wave(330 - P, 900 + P, clean)} stroke={ACCENT} {...base} strokeWidth={2.2} />
       </g>
       <line x1="340" x2="880" y1="252" y2="252" stroke="#3a3a3a" strokeWidth="1" strokeDasharray="3 5" />
-      <path d={wave(340, 880, settle, 4)} stroke={LIME} {...base} strokeWidth={1.4} strokeOpacity="0.8" />
-      <line x1="640" x2="640" y1="20" y2="280" stroke={LIME} strokeWidth="1" strokeDasharray="2 6" opacity="0.7" />
-      <circle cx="640" cy={settle(640)} r="4" fill={LIME} className="art-pulse" />
+      <path d={wave(340, 880, settle, 4)} stroke={ACCENT} {...base} strokeWidth={1.4} strokeOpacity="0.8" />
+      <line x1="640" x2="640" y1="20" y2="280" stroke={ACCENT} strokeWidth="1" strokeDasharray="2 6" opacity="0.7" />
+      <circle cx="640" cy={settle(640)} r="4" fill={ACCENT} className="art-pulse" />
     </Frame>
   );
 }
@@ -74,7 +74,7 @@ function Bench() {
       ))}
       <svg x="402" y="52" width="260" height="140" viewBox="402 52 260 140">
         <g className="art-slide-b">
-          <path d={wave(350, 730, (x) => 122 + 34 * sin(((x - 402) / 52) * TAU), 1)} stroke={LIME} {...base} strokeWidth={2.2} />
+          <path d={wave(350, 730, (x) => 122 + 34 * sin(((x - 402) / 52) * TAU), 1)} stroke={ACCENT} {...base} strokeWidth={2.2} />
         </g>
       </svg>
       {/* knobs */}
@@ -88,15 +88,15 @@ function Bench() {
       {range(0, 5, 1).map((i) => (
         <rect key={i} x={402 + i * 42} y="216" width="30" height="16" rx="4" stroke={GREY} {...base} strokeWidth={1.2} />
       ))}
-      <circle cx="690" cy="224" r="3" fill={LIME} className="art-blink" />
+      <circle cx="690" cy="224" r="3" fill={ACCENT} className="art-blink" />
       <circle cx="706" cy="224" r="3" fill={FAINT} />
       {/* output terminals */}
       {[748, 778, 808].map((x) => (
         <circle key={x} cx={x} cy="238" r="7" stroke={GREY} {...base} strokeWidth={1.2} />
       ))}
       {/* verified badge */}
-      <circle cx="838" cy="266" r="24" stroke={LIME} {...base} fill="#0a0a0a" strokeWidth={2} />
-      <path d="M827 266 L835 275 L850 256" stroke={LIME} {...base} strokeWidth={2.4} />
+      <circle cx="838" cy="266" r="24" stroke={ACCENT} {...base} fill="#0a0a0a" strokeWidth={2} />
+      <path d="M827 266 L835 275 L850 256" stroke={ACCENT} {...base} strokeWidth={2.4} />
     </Frame>
   );
 }
@@ -113,13 +113,13 @@ function Road() {
       {range(470, 860, 39).map((x, i) => (
         <line key={x} x1={x} x2={x} y1="262" y2={i % 5 === 0 ? 278 : 270} stroke={FAINT} strokeWidth="1" />
       ))}
-      <path d="M468 150 L820 70 L820 230 Z" fill={LIME} opacity="0.06" />
-      <path d="M468 150 L820 70 M468 150 L820 230" stroke={LIME} {...base} strokeWidth={1.2} strokeOpacity="0.55" strokeDasharray="2 6" />
-      <path d="M468 150 H610 C650 150 660 170 700 170 H850" stroke={LIME} {...base} strokeWidth={1.4} strokeDasharray="6 6" strokeOpacity="0.8" />
+      <path d="M468 150 L820 70 L820 230 Z" fill={ACCENT} opacity="0.06" />
+      <path d="M468 150 L820 70 M468 150 L820 230" stroke={ACCENT} {...base} strokeWidth={1.2} strokeOpacity="0.55" strokeDasharray="2 6" />
+      <path d="M468 150 H610 C650 150 660 170 700 170 H850" stroke={ACCENT} {...base} strokeWidth={1.4} strokeDasharray="6 6" strokeOpacity="0.8" />
       <rect x="640" y="76" width="56" height="28" rx="8" stroke={GREY} {...base} />
-      <rect x="630" y="66" width="76" height="48" rx="10" stroke={LIME} {...base} strokeWidth={1.2} strokeDasharray="4 4" className="art-pulse" />
+      <rect x="630" y="66" width="76" height="48" rx="10" stroke={ACCENT} {...base} strokeWidth={1.2} strokeDasharray="4 4" className="art-pulse" />
       <rect x="762" y="196" width="56" height="28" rx="8" stroke={GREY} {...base} />
-      <rect x="752" y="186" width="76" height="48" rx="10" stroke={LIME} {...base} strokeWidth={1.2} strokeDasharray="4 4" className="art-pulse" />
+      <rect x="752" y="186" width="76" height="48" rx="10" stroke={ACCENT} {...base} strokeWidth={1.2} strokeDasharray="4 4" className="art-pulse" />
       <rect x="410" y="136" width="58" height="28" rx="8" stroke={BONE} {...base} />
       <path d="M440 140 V160 M424 143 L430 143 M424 157 L430 157" stroke={BONE} {...base} strokeOpacity="0.5" />
     </Frame>
@@ -149,8 +149,8 @@ function Radar() {
         return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke={GREY} strokeWidth="1" />;
       })}
       <g className="art-sweep" style={{ transformOrigin: `${cx}px ${cy}px` }}>
-        <path d={`M${cx} ${cy} L${cx} ${cy - 130} A130 130 0 0 1 695 118 Z`} fill={LIME} opacity="0.13" />
-        <line x1={cx} x2={cx} y1={cy} y2={cy - 130} stroke={LIME} {...base} strokeWidth={2} />
+        <path d={`M${cx} ${cy} L${cx} ${cy - 130} A130 130 0 0 1 695 118 Z`} fill={ACCENT} opacity="0.13" />
+        <line x1={cx} x2={cx} y1={cy} y2={cy - 130} stroke={ACCENT} {...base} strokeWidth={2} />
       </g>
       {ships.map(([deg, r, hd], i) => {
         const [x, y] = at(deg, r);
@@ -163,10 +163,10 @@ function Radar() {
           </g>
         );
       })}
-      <line x1={dx} y1={dy} x2={dx + 54} y2={dy + 28} stroke={LIME} strokeWidth="1.2" strokeDasharray="3 5" opacity="0.7" />
+      <line x1={dx} y1={dy} x2={dx + 54} y2={dy + 28} stroke={ACCENT} strokeWidth="1.2" strokeDasharray="3 5" opacity="0.7" />
       <circle cx={dx} cy={dy} r="22" stroke={FAINT} {...base} strokeWidth={1} />
-      <circle cx={dx} cy={dy} r="13" stroke={LIME} {...base} strokeWidth={1.2} strokeDasharray="3 4" className="art-pulse" />
-      <circle cx={dx} cy={dy} r="2.6" fill={LIME} />
+      <circle cx={dx} cy={dy} r="13" stroke={ACCENT} {...base} strokeWidth={1.2} strokeDasharray="3 4" className="art-pulse" />
+      <circle cx={dx} cy={dy} r="2.6" fill={ACCENT} />
     </Frame>
   );
 }
@@ -184,10 +184,10 @@ function Circuit() {
       <g transform="translate(448 -20) scale(2.4)">
         <path d={monzaPath} fill="none" stroke="#2c2c2c" strokeWidth="14" strokeLinejoin="round" {...ne} />
         <path d={monzaPath} fill="none" stroke="#0a0a0a" strokeWidth="12" strokeLinejoin="round" {...ne} />
-        <path d={monzaPath} fill="none" stroke={LIME} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="10 8" className="art-dash" {...ne} />
+        <path d={monzaPath} fill="none" stroke={ACCENT} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="10 8" className="art-dash" {...ne} />
         <path d={`M${start[0]} ${start[1] - 6} V${start[1] + 6}`} stroke={BONE} strokeWidth="2.5" strokeLinecap="round" {...ne} />
         {[28, 52, 76].map((i) => (
-          <circle key={i} cx={sector(i)[0]} cy={sector(i)[1]} r="1.8" fill={LIME} opacity="0.8" />
+          <circle key={i} cx={sector(i)[0]} cy={sector(i)[1]} r="1.8" fill={ACCENT} opacity="0.8" />
         ))}
       </g>
       <line x1="340" x2="880" y1="272" y2="272" stroke={FAINT} strokeWidth="1" />

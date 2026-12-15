@@ -16,7 +16,7 @@ export type Scene = {
   create: () => (f: Frame) => void;
 };
 
-const LIME = "#c8ff2e";
+const ACCENT = "#ff3e62";
 const TAU = Math.PI * 2;
 const MONO = "12px 'IBM Plex Mono', ui-monospace, monospace";
 const mod = (a: number, n: number) => ((a % n) + n) % n;
@@ -82,8 +82,8 @@ const pll: Scene = {
 
     g.save();
     g.lineWidth = 2 + lock * 2;
-    g.strokeStyle = LIME;
-    g.shadowColor = LIME;
+    g.strokeStyle = ACCENT;
+    g.shadowColor = ACCENT;
     g.shadowBlur = 4 + p * 6 + lock * 14;
     g.beginPath();
     for (let x = 0; x <= w; x += 3) {
@@ -94,8 +94,8 @@ const pll: Scene = {
     g.stroke();
     g.restore();
 
-    g.fillStyle = LIME;
-    g.strokeStyle = "rgba(200,255,46,0.25)";
+    g.fillStyle = ACCENT;
+    g.strokeStyle = "rgba(255,62,98,0.25)";
     g.lineWidth = 1;
     for (let n = Math.ceil((perr - drift) / Math.PI); ; n++) {
       const x = (n * Math.PI + drift - perr) / k;
@@ -111,8 +111,8 @@ const pll: Scene = {
 
     const sx = ((t * 0.28) % 1) * w;
     const sweep = g.createLinearGradient(sx - 90, 0, sx, 0);
-    sweep.addColorStop(0, "rgba(200,255,46,0)");
-    sweep.addColorStop(1, "rgba(200,255,46,0.12)");
+    sweep.addColorStop(0, "rgba(255,62,98,0)");
+    sweep.addColorStop(1, "rgba(255,62,98,0.12)");
     g.fillStyle = sweep;
     g.fillRect(sx - 90, 0, 90, h);
   },
@@ -172,7 +172,7 @@ const itech: Scene = {
       g.stroke();
       g.setLineDash([]);
 
-      g.strokeStyle = done ? LIME : "rgba(242,242,238,0.55)";
+      g.strokeStyle = done ? ACCENT : "rgba(242,242,238,0.55)";
       g.lineWidth = done ? 2 : 1.3;
       g.beginPath();
       const off = done ? 0 : 0.9 * Math.sin(t * 2 + i * 1.7) * (active ? 1 : 0.6);
@@ -188,7 +188,7 @@ const itech: Scene = {
       const s = 16;
       const by = y - s / 2;
       if (done) {
-        g.fillStyle = LIME;
+        g.fillStyle = ACCENT;
         g.fillRect(bx, by, s, s);
         g.strokeStyle = "#0a0a0a";
         g.lineWidth = 2;
@@ -198,11 +198,11 @@ const itech: Scene = {
         g.lineTo(bx + 12.5, by + 4.5);
         g.stroke();
       } else {
-        g.strokeStyle = active && Math.sin(t * 12) > 0 ? LIME : "rgba(255,255,255,0.3)";
+        g.strokeStyle = active && Math.sin(t * 12) > 0 ? ACCENT : "rgba(255,255,255,0.3)";
         g.lineWidth = 1.5;
         g.strokeRect(bx + 0.5, by + 0.5, s - 1, s - 1);
       }
-      g.fillStyle = done ? LIME : active ? "#f2f2ee" : "#8a8a8a";
+      g.fillStyle = done ? ACCENT : active ? "#f2f2ee" : "#8a8a8a";
       g.fillText(done ? "PASS" : active ? "READING" : "QUEUED", bx + s + 12, y);
     }
   },
@@ -246,7 +246,7 @@ const carla: Scene = {
       }
       g.setLineDash([16, 14]);
       g.lineDashOffset = scroll;
-      g.strokeStyle = "rgba(200,255,46,0.35)";
+      g.strokeStyle = "rgba(255,62,98,0.35)";
       g.lineWidth = 1.5;
       g.beginPath();
       for (let x = 0; x <= w; x += 6) (x === 0 ? g.moveTo(x, road(x)) : g.lineTo(x, road(x)));
@@ -279,13 +279,13 @@ const carla: Scene = {
           const perp2 = ox * ox + oy * oy - proj * proj;
           if (perp2 < 81) len = Math.min(len, proj - Math.sqrt(81 - perp2));
         }
-        g.strokeStyle = len < R ? "rgba(200,255,46,0.5)" : "rgba(200,255,46,0.14)";
+        g.strokeStyle = len < R ? "rgba(255,62,98,0.5)" : "rgba(255,62,98,0.14)";
         g.beginPath();
         g.moveTo(cx, cy);
         g.lineTo(cx + dx * len, cy + dy * len);
         g.stroke();
         if (len < R) {
-          g.fillStyle = LIME;
+          g.fillStyle = ACCENT;
           g.fillRect(cx + dx * len - 1.5, cy + dy * len - 1.5, 3, 3);
         }
       }
@@ -300,9 +300,9 @@ const carla: Scene = {
       g.save();
       g.translate(cx, cy);
       g.rotate(heading);
-      g.shadowColor = LIME;
+      g.shadowColor = ACCENT;
       g.shadowBlur = 12;
-      g.fillStyle = LIME;
+      g.fillStyle = ACCENT;
       g.fillRect(-18, -8, 36, 16);
       g.restore();
 
@@ -313,7 +313,7 @@ const carla: Scene = {
       const sy = h * 0.74;
       const filled = Math.floor(p * (SCENARIOS + 1));
       for (let i = 0; i < SCENARIOS; i++) {
-        g.fillStyle = i < filled ? LIME : "rgba(255,255,255,0.12)";
+        g.fillStyle = i < filled ? ACCENT : "rgba(255,255,255,0.12)";
         g.fillRect(sx + i * cell + 2, sy, cell - 4, 8);
       }
     };
@@ -350,13 +350,13 @@ const poseidon: Scene = {
       const R = Math.hypot(w, h) / 2;
       const a0 = t * 1.1;
       for (let k = 0; k < 14; k++) {
-        g.fillStyle = `rgba(200,255,46,${0.045 * (1 - k / 14)})`;
+        g.fillStyle = `rgba(255,62,98,${0.045 * (1 - k / 14)})`;
         g.beginPath();
         g.moveTo(cx, cy);
         g.arc(cx, cy, R, a0 - (k + 1) * 0.05, a0 - k * 0.05);
         g.fill();
       }
-      g.strokeStyle = "rgba(200,255,46,0.35)";
+      g.strokeStyle = "rgba(255,62,98,0.35)";
       g.beginPath();
       g.moveTo(cx, cy);
       g.lineTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R);
@@ -397,7 +397,7 @@ const poseidon: Scene = {
       } else {
         const gap = t - darkAt;
         const flicker = Math.sin(gap * 14) > -0.2 ? 1 : 0.3;
-        g.strokeStyle = `rgba(200,255,46,${flicker})`;
+        g.strokeStyle = `rgba(255,62,98,${flicker})`;
         g.lineWidth = 1.5;
         g.strokeRect(c.x - 3.5, c.y - 3.5, 7, 7);
         g.setLineDash([5, 5]);
@@ -408,7 +408,7 @@ const poseidon: Scene = {
         g.setLineDash([]);
         g.lineDashOffset = 0;
         g.font = MONO;
-        g.fillStyle = LIME;
+        g.fillStyle = ACCENT;
         g.textBaseline = "alphabetic";
         const secs = Math.floor(gap * 90);
         g.fillText(`AIS GAP ${pad(Math.floor(secs / 60))}:${pad(secs % 60)}`, c.x + 42, c.y - 6);
@@ -481,7 +481,7 @@ const afo: Scene = {
       g.lineWidth = 22;
       trace();
       g.stroke();
-      g.strokeStyle = "rgba(200,255,46,0.4)";
+      g.strokeStyle = "rgba(255,62,98,0.4)";
       g.lineWidth = 1.5;
       g.setLineDash([8, 8]);
       trace();
@@ -499,14 +499,14 @@ const afo: Scene = {
       theta.forEach((a, i) => {
         const q = at(a);
         const lead = rank.get(i) === 0;
-        g.fillStyle = lead ? LIME : "#f2f2ee";
-        g.shadowColor = LIME;
+        g.fillStyle = lead ? ACCENT : "#f2f2ee";
+        g.shadowColor = ACCENT;
         g.shadowBlur = lead ? 14 : 0;
         g.beginPath();
         g.arc(q.x, q.y, lead ? 9 : 6.5, 0, TAU);
         g.fill();
         g.shadowBlur = 0;
-        g.fillStyle = lead ? LIME : "#8a8a8a";
+        g.fillStyle = lead ? ACCENT : "#8a8a8a";
         g.fillText(`#${i + 1}`, q.x + 11, q.y - 11);
       });
 
@@ -519,12 +519,12 @@ const afo: Scene = {
           rowY[o.i] = lerp(rowY[o.i], r, 0.14);
           const y = ly + rowY[o.i] * 30;
           const lead = r === 0;
-          g.fillStyle = lead ? LIME : "#f2f2ee";
+          g.fillStyle = lead ? ACCENT : "#f2f2ee";
           g.fillText(`P${r + 1}`, lx, y);
           g.fillText(`#${o.i + 1}`, lx + 34, y);
           g.fillStyle = "rgba(255,255,255,0.12)";
           g.fillRect(lx + 76, y - 3, 140, 6);
-          g.fillStyle = lead ? LIME : "rgba(242,242,238,0.7)";
+          g.fillStyle = lead ? ACCENT : "rgba(242,242,238,0.7)";
           g.fillRect(lx + 76, y - 3, 140 * (base[o.i] - 0.6) * 2.4, 6);
         });
       }
@@ -567,7 +567,7 @@ const curve: Scene = {
       for (let i = 0; i < shown; i++) {
         const u = i / SAMPLES;
         const recent = shown - i < 36;
-        g.fillStyle = recent ? LIME : "rgba(242,242,238,0.6)";
+        g.fillStyle = recent ? ACCENT : "rgba(242,242,238,0.6)";
         g.fillRect(X(u) - 1.5, Y(truth(u) + noise[i]) - 1.5, recent ? 4 : 3, recent ? 4 : 3);
       }
 
@@ -575,8 +575,8 @@ const curve: Scene = {
       const e = ease(p);
       g.save();
       g.lineWidth = 3 + lock * 1.5;
-      g.strokeStyle = LIME;
-      g.shadowColor = LIME;
+      g.strokeStyle = ACCENT;
+      g.shadowColor = ACCENT;
       g.shadowBlur = 6 + lock * 14;
       g.beginPath();
       for (let s = 0; s <= 200; s++) {
@@ -589,7 +589,7 @@ const curve: Scene = {
       g.restore();
 
       if (reach < 1) {
-        g.strokeStyle = "rgba(200,255,46,0.3)";
+        g.strokeStyle = "rgba(255,62,98,0.3)";
         g.lineWidth = 1;
         g.beginPath();
         g.moveTo(X(reach), top - 10);

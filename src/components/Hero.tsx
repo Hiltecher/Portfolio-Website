@@ -40,16 +40,16 @@ export default function Hero({ ready }: { ready: boolean }) {
       <div
         aria-hidden
         data-parallax-bg
-        className="absolute right-0 top-0 h-[52svh] md:h-[58%] w-full md:w-[68%] bg-volt opacity-60 pointer-events-none [mask-image:linear-gradient(to_left,black_35%,transparent_98%),linear-gradient(to_bottom,black_65%,transparent)] [mask-composite:intersect]"
+        className="absolute right-0 top-0 h-[52svh] md:h-[58%] w-full md:w-[68%] bg-accent opacity-60 pointer-events-none [mask-image:linear-gradient(to_left,black_35%,transparent_98%),linear-gradient(to_bottom,black_65%,transparent)] [mask-composite:intersect]"
       >
         <img src={banner} alt="" className="size-full object-cover object-[55%_70%] grayscale contrast-125 mix-blend-multiply" />
       </div>
       <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "64px 64px" }} />
-      <div className="absolute -right-40 -top-40 size-[60vw] rounded-full bg-volt/10 blur-[120px] pointer-events-none" />
+      <div className="absolute -right-40 -top-40 size-[60vw] rounded-full bg-accent/10 blur-[120px] pointer-events-none" />
 
       <h1 data-parallax className="font-display font-extrabold uppercase leading-[0.82] tracking-tighter text-[11.5vw] md:text-[13.5vw] mt-auto pt-16 mb-8">
         <SplitChars text="Mano" className="block" />
-        <SplitChars text="Manikandan" className="block text-volt" />
+        <SplitChars text="Manikandan" className="block text-accent" />
       </h1>
 
       <div data-fade className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -62,7 +62,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               onClick={(e) => go(e, a.url)}
               {...(a.url.endsWith(".pdf") ? { download: true } : a.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={`rounded-full px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors ${
-                i === 0 ? "bg-volt text-black hover:bg-bone" : "border border-bone/40 hover:bg-bone hover:text-black"
+                i === 0 ? "bg-accent text-black hover:bg-bone" : "border border-bone/40 hover:bg-bone hover:text-black"
               }`}
             >
               {a.label}{a.url.startsWith("http") ? " ↗" : ""}

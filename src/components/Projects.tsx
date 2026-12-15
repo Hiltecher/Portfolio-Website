@@ -11,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
 const arrow =
-  "group/arrow relative size-14 md:size-16 grid place-items-center rounded-full border border-bone/40 font-mono text-xl overflow-hidden hover:border-volt hover:text-black transition-colors";
+  "group/arrow relative size-14 md:size-16 grid place-items-center rounded-full border border-bone/40 font-mono text-xl overflow-hidden hover:border-accent hover:text-black transition-colors";
 
 export default function Projects() {
   const root = useRef<HTMLElement>(null);
@@ -204,7 +204,7 @@ export default function Projects() {
           onClickCapture={onClickCapture}
           data-cursor="view"
           data-cursor-text="Drag"
-          className={`flex gap-5 overflow-x-auto snap-mandatory [--cw:85vw] sm:[--cw:28rem] md:[--cw:34rem] px-[calc(50%-var(--cw)/2)] py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-volt ${
+          className={`flex gap-5 overflow-x-auto snap-mandatory [--cw:85vw] sm:[--cw:28rem] md:[--cw:34rem] px-[calc(50%-var(--cw)/2)] py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
             dragging ? "snap-none select-none" : "snap-x"
           }`}
         >
@@ -221,16 +221,16 @@ export default function Projects() {
                   className="snap-center shrink-0 w-[var(--cw)] flex"
                 >
                   {/* the depth transform lives on this inner card: scaling the snapped <li> would shift its snap point */}
-                  <div data-card className="group w-full flex flex-col bg-panel border border-line rounded-2xl overflow-hidden will-change-transform hover:border-volt transition-colors duration-300">
+                  <div data-card className="group w-full flex flex-col bg-panel border border-line rounded-2xl overflow-hidden will-change-transform hover:border-accent transition-colors duration-300">
                     <div className="relative h-44 md:h-52 bg-ink border-b border-line overflow-hidden">
                       <div data-art className="size-full opacity-70 group-hover:opacity-100 transition-opacity duration-500">
                         <ProjectArt project={p.title} />
                       </div>
-                      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-volt transition-transform duration-700 ease-out group-hover:scale-x-100" />
+                      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-out group-hover:scale-x-100" />
                     </div>
                     <div className="flex flex-1 flex-col p-6 md:p-8">
                       <div className="flex justify-between font-mono text-xs uppercase tracking-wider text-mute mb-4">
-                        <span className="text-volt">{p.status}</span>
+                        <span className="text-accent">{p.status}</span>
                         <span>{p.year}</span>
                       </div>
                       <h3 className="font-display font-bold tracking-tighter text-3xl md:text-4xl leading-none mb-3 transition-transform duration-500 group-hover:translate-x-1">{p.title}</h3>
@@ -250,7 +250,7 @@ export default function Projects() {
                               target="_blank"
                               rel="noopener noreferrer"
                               tabIndex={real ? undefined : -1}
-                              className="py-3 pr-4 font-mono text-xs uppercase tracking-widest text-volt underline underline-offset-4"
+                              className="py-3 pr-4 font-mono text-xs uppercase tracking-widest text-accent underline underline-offset-4"
                             >
                               {l.label} ↗
                             </a>
@@ -271,15 +271,15 @@ export default function Projects() {
           <span className="text-bone text-2xl md:text-3xl font-display font-bold tracking-tighter">{pad(index + 1)}</span> / {pad(N)}
         </span>
         <div aria-hidden className="relative h-px flex-1 bg-line">
-          <div ref={bar} className="absolute inset-x-0 -top-px h-[3px] origin-left bg-volt" style={{ transform: "scaleX(0.04)" }} />
+          <div ref={bar} className="absolute inset-x-0 -top-px h-[3px] origin-left bg-accent" style={{ transform: "scaleX(0.04)" }} />
         </div>
         <div className="flex gap-3 shrink-0">
           <button type="button" className={arrow} onClick={() => move(-1)} aria-label="Previous project">
-            <span aria-hidden className="absolute inset-0 bg-volt -translate-x-full group-hover/arrow:translate-x-0 transition-transform duration-300" />
+            <span aria-hidden className="absolute inset-0 bg-accent -translate-x-full group-hover/arrow:translate-x-0 transition-transform duration-300" />
             <span aria-hidden className="relative">←</span>
           </button>
           <button type="button" className={arrow} onClick={() => move(1)} aria-label="Next project">
-            <span aria-hidden className="absolute inset-0 bg-volt translate-x-full group-hover/arrow:translate-x-0 transition-transform duration-300" />
+            <span aria-hidden className="absolute inset-0 bg-accent translate-x-full group-hover/arrow:translate-x-0 transition-transform duration-300" />
             <span aria-hidden className="relative">→</span>
           </button>
         </div>

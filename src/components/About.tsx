@@ -48,7 +48,7 @@ export default function About() {
           <Photo
             src={hackathon}
             alt="Mano at HackTheBurgh holding a laptop running the Poseidon ship-tracking app"
-            className="aspect-[4/5] bg-volt group"
+            className="aspect-[4/5] bg-accent group"
             imgClassName="object-top grayscale contrast-125 mix-blend-multiply transition-[filter] duration-500 group-hover:grayscale-0 group-hover:mix-blend-normal"
             parallax={4}
           />
@@ -58,7 +58,7 @@ export default function About() {
       <div data-stats className="grid grid-cols-2 md:grid-cols-4 gap-px bg-line mt-24 border border-line">
         {stats.map((s) => (
           <div key={s.l} data-stat className="bg-ink p-6 md:p-8">
-            <div className="font-display font-extrabold text-5xl md:text-6xl tracking-tighter text-volt">{s.n}</div>
+            <div className="font-display font-extrabold text-5xl md:text-6xl tracking-tighter text-accent">{s.n}</div>
             <div className="mt-4 text-xl md:text-2xl font-medium leading-tight tracking-tight text-bone">{s.l}</div>
           </div>
         ))}

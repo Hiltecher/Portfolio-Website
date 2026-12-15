@@ -36,14 +36,14 @@ export default function Toolkit() {
       <dl data-rows className="px-6 md:px-10 border-t border-bone/70">
         {toolkit.map((g) => (
           <div key={g.group} data-row className="grid md:grid-cols-[14rem_1fr] gap-x-8 gap-y-4 py-6 border-b border-bone/70">
-            <dt className="font-mono text-xs uppercase tracking-widest text-volt pt-2">{g.group}</dt>
+            <dt className="font-mono text-xs uppercase tracking-widest text-accent pt-2">{g.group}</dt>
             <dd>
               <ul className="flex flex-wrap gap-2">
                 {g.items.map((t) => (
                   <li
                     key={t}
                     data-chip
-                    className="border border-bone/60 px-3 py-2 font-mono text-xs md:text-[0.8rem] uppercase tracking-wider leading-none transition-colors hover:bg-volt hover:border-volt hover:text-black"
+                    className="border border-bone/60 px-3 py-2 font-mono text-xs md:text-[0.8rem] uppercase tracking-wider leading-none transition-colors hover:bg-accent hover:border-accent hover:text-black"
                   >
                     {t}
                   </li>

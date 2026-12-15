@@ -161,7 +161,12 @@
       "Video"
     ],
     "image": "",
-    "links": [],
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/company/maadu-media/"
+      }
+    ],
     "shot": "maadu"
   }
 ]

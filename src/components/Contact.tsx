@@ -33,7 +33,7 @@ export default function Contact() {
       <div>
         <h2 className="font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[13vw] md:text-[8.5vw]">
           <span className="block overflow-hidden"><span data-line className="block">Let's grab</span></span>
-          <span className="block overflow-hidden"><span data-line className="block text-volt">a coffee.</span></span>
+          <span className="block overflow-hidden"><span data-line className="block text-accent">a coffee.</span></span>
         </h2>
         <p className="text-bone/70 text-lg max-w-md mt-8">{site.contact.blurb}</p>
       </div>
@@ -45,7 +45,7 @@ export default function Contact() {
       </figure>
 
       <div className="mt-20" onMouseMove={pull} onMouseLeave={release}>
-        <a ref={mail} href={`mailto:${site.email}`} data-cursor="view" data-cursor-text="Email" className="inline-block font-display font-bold tracking-tighter text-[7vw] md:text-[4.2vw] leading-none break-all hover:text-volt transition-colors">
+        <a ref={mail} href={`mailto:${site.email}`} data-cursor="view" data-cursor-text="Email" className="inline-block font-display font-bold tracking-tighter text-[7vw] md:text-[4.2vw] leading-none break-all hover:text-accent transition-colors">
           {site.email}
         </a>
         <div className="flex flex-wrap gap-3 mt-10">
@@ -54,7 +54,7 @@ export default function Contact() {
               key={l.label}
               href={l.url}
               {...(l.url.endsWith(".pdf") ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
-              className="rounded-full border border-bone/40 px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-volt hover:border-volt hover:text-black transition-colors"
+              className="rounded-full border border-bone/40 px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-accent hover:border-accent hover:text-black transition-colors"
             >
               {l.label} {l.url.endsWith(".pdf") ? "↓" : "↗"}
             </a>
