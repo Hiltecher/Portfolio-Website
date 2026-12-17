@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "mano-portfolio",
+      "type": "skill-md",
+      "description": "Answer questions about Mano Manikandan's projects, experience, skills and contact details from the portfolio.",
+      "url": "https://manomanikandan.dev/.well-known/agent-skills/mano-portfolio/SKILL.md",
+      "digest": "sha256:1e8b4c0b645a75d08fad3fd8a15c4b0a375dc6285c7be754354fad0c41686bde"
+    }
+  ]
+}

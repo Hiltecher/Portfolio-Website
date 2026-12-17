@@ -1,0 +1,44 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Mano Manikandan",
+    "identifier": "did:web:manomanikandan.dev"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:manomanikandan.dev:content:portfolio",
+      "displayName": "Mano Manikandan: portfolio (markdown)",
+      "description": "The whole portfolio as one markdown page: contact, projects, toolkit, experience and side projects.",
+      "type": "text/markdown",
+      "url": "https://manomanikandan.dev/index.md",
+      "representativeQueries": [
+        "what has Mano Manikandan built",
+        "Mano Manikandan work experience",
+        "how do I contact Mano Manikandan",
+        "what skills does Mano Manikandan have"
+      ]
+    },
+    {
+      "identifier": "urn:air:manomanikandan.dev:skill:mano-portfolio",
+      "displayName": "Portfolio agent skill",
+      "description": "Agent skill for answering questions about Mano Manikandan from this site.",
+      "type": "text/markdown",
+      "url": "https://manomanikandan.dev/.well-known/agent-skills/mano-portfolio/SKILL.md",
+      "representativeQueries": [
+        "answer questions about Mano Manikandan",
+        "summarise Mano Manikandan's portfolio"
+      ]
+    },
+    {
+      "identifier": "urn:air:manomanikandan.dev:content:llms-txt",
+      "displayName": "llms.txt",
+      "description": "Short index of the portfolio, CV and profile links.",
+      "type": "text/plain",
+      "url": "https://manomanikandan.dev/llms.txt",
+      "representativeQueries": [
+        "Mano Manikandan CV",
+        "Mano Manikandan GitHub and LinkedIn"
+      ]
+    }
+  ]
+}

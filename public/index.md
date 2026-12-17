@@ -102,3 +102,4 @@ Since 2025, 2025 to now. Founder and Lead Content Producer.
 A graphic design and consulting agency I founded to help individuals and businesses build their brands. I handle the content strategy, design and video production, and look after the client relationship and project management from the first brief through to delivery.
 
 Tags: Graphic design, Branding, Video
+- [LinkedIn](https://www.linkedin.com/company/maadu-media/)
