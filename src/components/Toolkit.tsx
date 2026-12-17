@@ -29,7 +29,7 @@ export default function Toolkit() {
 
   return (
     <section ref={root} id="toolkit" className="pt-10 md:pt-14 pb-24 md:pb-40 overflow-hidden">
-      <h2 className="px-6 md:px-10 font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[16vw] md:text-[9vw] mb-12 md:mb-16">
+      <h2 className="px-6 md:px-10 font-display uppercase tracking-tight leading-[1.05] text-[10vw] md:text-[5.6vw] mb-12 md:mb-16">
         Tool<span className="outline-text">kit</span>
       </h2>
 

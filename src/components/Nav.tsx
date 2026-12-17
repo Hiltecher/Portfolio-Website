@@ -27,7 +27,7 @@ export default function Nav() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-3 md:px-7 py-2 mix-blend-difference text-white">
-      <a href="#top" onClick={(e) => go(e, "#top")} className="font-display font-bold tracking-tight text-lg px-3 py-3 -my-1">
+      <a href="#top" onClick={(e) => go(e, "#top")} className="font-display uppercase text-base px-3 py-3 -my-1">
         Mano<span className="text-accent">.</span>
       </a>
       <nav className="hidden md:flex gap-1 font-mono text-xs uppercase tracking-widest" aria-label="Primary">

@@ -35,7 +35,7 @@ export default function Outside() {
       >
         <img src={desktop} alt="" loading="lazy" className="size-full object-cover object-[50%_60%] grayscale contrast-125 mix-blend-multiply" />
       </div>
-      <h2 className="font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[14vw] md:text-[9vw] mb-6">
+      <h2 className="font-display uppercase tracking-tight leading-[1.05] text-[10vw] md:text-[5.6vw] mb-6">
         Outside the <span className="text-accent">office</span>
       </h2>
       <p className="text-bone/70 max-w-xl text-lg mb-16">What keeps me busy outside the day job: a sim racing league, a YouTube channel and a design agency.</p>
@@ -64,7 +64,7 @@ export default function Outside() {
                 </div>
                 <div className="min-w-0 md:self-end">
                   <div className="label mb-2">{p.status} · {p.role}</div>
-                  <h3 className="font-display font-bold tracking-tighter text-2xl md:text-4xl leading-none transition-colors group-hover:text-accent">{p.title}</h3>
+                  <h3 className="font-display uppercase text-lg md:text-2xl leading-tight transition-colors group-hover:text-accent">{p.title}</h3>
                 </div>
                 <p className="col-span-2 md:col-span-1 md:col-start-2 md:self-start text-bone/60 text-[0.95rem] leading-relaxed mt-4 md:mt-3 max-w-2xl">{p.description}</p>
                 <div className="hidden md:flex md:col-start-3 md:row-start-1 md:row-span-2 items-center gap-6">

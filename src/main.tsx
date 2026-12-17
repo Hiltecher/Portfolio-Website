@@ -1,8 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/michroma/400.css";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/space-mono/400.css";
 import "./index.css";
 import App from "./App";
 import { registerWebMcpTools } from "./lib/webmcp";

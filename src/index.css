@@ -7,8 +7,10 @@
   --color-mute: #8a8a8a;
   --color-bone: #f2f2ee;
   --color-accent: #ff3e62;
-  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Michroma", system-ui, sans-serif;
+  --font-sans: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-wide: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
 }
 
 html { background: var(--color-ink); }
@@ -16,7 +18,7 @@ body {
   margin: 0;
   background: var(--color-ink);
   color: var(--color-bone);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -32,6 +34,9 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
+/* Michroma ships one weight; never let the browser fake a bold */
+.font-display { font-synthesis: none; }
+
 .outline-text { -webkit-text-stroke: 1.5px var(--color-bone); color: transparent; }
 
 /* Marquee */

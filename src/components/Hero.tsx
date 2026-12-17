@@ -52,7 +52,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "64px 64px" }} />
       <div className="absolute -right-40 -top-40 size-[60vw] rounded-full bg-accent/10 blur-[120px] pointer-events-none" />
 
-      <h1 data-parallax className="font-display font-extrabold uppercase leading-[0.82] tracking-tighter text-[11.5vw] md:text-[13.5vw] mt-auto pt-16 mb-8">
+      <h1 data-parallax className="font-display uppercase leading-[0.95] tracking-tight text-[8.4vw] md:text-[8.8vw] mt-auto pt-16 mb-8">
         <SplitChars text="Mano" className="block" />
         <SplitChars text="Manikandan" className="block text-accent" />
       </h1>

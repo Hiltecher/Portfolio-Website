@@ -181,7 +181,7 @@ export default function Projects() {
 
   return (
     <section ref={root} id="work" className="pt-24 md:pt-40 pb-10 md:pb-14 overflow-hidden">
-      <h2 className="px-6 md:px-10 mb-12 md:mb-16 font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[16vw] md:text-[9vw]">
+      <h2 className="px-6 md:px-10 mb-12 md:mb-16 font-display uppercase tracking-tight leading-[1.05] text-[10vw] md:text-[5.6vw]">
         What I've <span className="outline-text">built</span>
       </h2>
 
@@ -198,7 +198,7 @@ export default function Projects() {
           onClickCapture={onClickCapture}
           data-cursor="view"
           data-cursor-text="Drag"
-          className={`flex gap-5 overflow-x-auto snap-mandatory [--cw:85vw] sm:[--cw:28rem] md:[--cw:34rem] px-[calc(50%-var(--cw)/2)] py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+          className={`flex gap-5 overflow-x-auto snap-mandatory [--cw:82vw] sm:[--cw:26rem] md:[--cw:30rem] 2xl:[--cw:34rem] px-[calc(50%-var(--cw)/2)] py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
             dragging ? "snap-none select-none" : "snap-x"
           }`}
         >
@@ -211,20 +211,20 @@ export default function Projects() {
             >
               {/* the depth transform lives on this inner card: scaling the snapped <li> would shift its snap point */}
               <div data-card className="group w-full flex flex-col bg-panel border border-line rounded-2xl overflow-hidden will-change-transform hover:border-accent transition-colors duration-300">
-                <div className="relative h-44 md:h-52 bg-ink border-b border-line overflow-hidden">
+                <div className="relative h-32 2xl:h-52 bg-ink border-b border-line overflow-hidden">
                   <div data-art className="size-full opacity-70 group-hover:opacity-100 transition-opacity duration-500">
                     <ProjectArt project={p.title} />
                   </div>
                   <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-out group-hover:scale-x-100" />
                 </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <div className="flex justify-between font-mono text-xs uppercase tracking-wider text-mute mb-4">
+                <div className="flex flex-1 flex-col p-5 md:p-6 2xl:p-8">
+                  <div className="flex justify-between font-mono text-xs uppercase tracking-wider text-mute mb-3">
                     <span className="text-accent">{p.status}</span>
                     <span>{p.year}</span>
                   </div>
-                  <h3 className="font-display font-bold tracking-tighter text-3xl md:text-4xl leading-none mb-3 transition-transform duration-500 group-hover:translate-x-1">{p.title}</h3>
-                  <div className="label mb-4">{p.role}</div>
-                  <p className="text-bone/70 text-[0.95rem] leading-relaxed mb-6">{p.description}</p>
+                  <h3 className="font-display uppercase text-lg md:text-xl 2xl:text-2xl leading-tight mb-2 transition-transform duration-500 group-hover:translate-x-1">{p.title}</h3>
+                  <div className="label mb-3">{p.role}</div>
+                  <p className="text-bone/70 text-sm 2xl:text-[0.95rem] leading-relaxed mb-5 line-clamp-4 2xl:line-clamp-none">{p.description}</p>
                   <ul className="flex flex-wrap gap-2 mt-auto">
                     {p.tags.map((t) => (
                       <li key={t} className="font-mono text-[0.68rem] uppercase tracking-wider border border-line rounded-full px-3 py-1 transition-colors group-hover:border-bone/40">{t}</li>
@@ -267,7 +267,7 @@ export default function Projects() {
       </div>
 
       <p className="label tabular-nums text-center mt-4 md:mt-6" aria-live="polite">
-        <span className="text-bone text-2xl md:text-3xl font-display font-bold tracking-tighter">{pad(index + 1)}</span> / {pad(N)}
+        <span className="text-bone text-xl md:text-2xl font-display">{pad(index + 1)}</span> / {pad(N)}
       </p>
     </section>
   );

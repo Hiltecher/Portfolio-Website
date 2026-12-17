@@ -25,7 +25,7 @@ export default function Experience() {
     <section ref={root} id="experience" className="bg-bone text-black px-6 md:px-10 py-24 md:py-40">
       <div className="grid md:grid-cols-[1fr_1.4fr] gap-16">
         <div className="md:sticky md:top-28 self-start">
-          <h2 className="font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[16vw] md:text-[8vw]">Where I've worked</h2>
+          <h2 className="font-display uppercase tracking-tight leading-[1.05] text-[10vw] md:text-[4.2vw]">Where I've worked</h2>
         </div>
 
         <div data-timeline className="relative pl-8 md:pl-12">
@@ -42,8 +42,8 @@ export default function Experience() {
                 )}
                 <div>
                   <div className="font-mono text-xs uppercase tracking-widest text-black/55 mb-2">{job.period}</div>
-                  <h3 className="font-display font-bold tracking-tight text-3xl md:text-4xl leading-tight">{job.title}</h3>
-                  <div className="font-display text-xl mb-3"><span className="bg-accent text-white px-2 -mx-2">{job.org}</span></div>
+                  <h3 className="font-wide font-bold font-stretch-expanded uppercase text-xl md:text-2xl leading-snug">{job.title}</h3>
+                  <div className="text-xl font-semibold mb-3"><span className="bg-accent text-white px-2 -mx-2">{job.org}</span></div>
                   <p className="text-black/70 leading-relaxed max-w-prose">{job.note}</p>
                 </div>
               </div>

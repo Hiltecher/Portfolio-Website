@@ -31,7 +31,7 @@ export default function Contact() {
   return (
     <section ref={root} id="contact" className="relative px-6 md:px-10 pt-32 md:pt-48 pb-10 min-h-svh flex flex-col justify-between">
       <div>
-        <h2 className="font-display font-extrabold uppercase tracking-tighter leading-[0.85] text-[13vw] md:text-[8.5vw]">
+        <h2 className="font-display uppercase tracking-tight leading-[1.05] text-[8.4vw] md:text-[6.4vw]">
           <span className="block overflow-hidden"><span data-line className="block">Let's grab</span></span>
           <span className="block overflow-hidden"><span data-line className="block text-accent">a coffee.</span></span>
         </h2>
@@ -45,7 +45,7 @@ export default function Contact() {
       </figure>
 
       <div className="mt-20" onMouseMove={pull} onMouseLeave={release}>
-        <a ref={mail} href={`mailto:${site.email}`} data-cursor="view" data-cursor-text="Email" className="inline-block font-display font-bold tracking-tighter text-[7vw] md:text-[4.2vw] leading-none break-all hover:text-accent transition-colors">
+        <a ref={mail} href={`mailto:${site.email}`} data-cursor="view" data-cursor-text="Email" className="inline-block font-bold tracking-tighter text-[7vw] md:text-[4.2vw] leading-none break-all hover:text-accent transition-colors">
           {site.email}
         </a>
         <div className="flex flex-wrap gap-3 mt-10">

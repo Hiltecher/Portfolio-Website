@@ -18,7 +18,7 @@ export type Scene = {
 
 const ACCENT = "#ff3e62";
 const TAU = Math.PI * 2;
-const MONO = "12px 'IBM Plex Mono', ui-monospace, monospace";
+const MONO = "12px 'Space Mono', ui-monospace, monospace";
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;

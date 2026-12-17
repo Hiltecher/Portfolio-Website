@@ -42,7 +42,7 @@ export default function About() {
     <section ref={root} id="about" className="px-6 md:px-10 py-32 md:py-48">
       <div className="grid md:grid-cols-[1fr_26vw] gap-12 md:gap-16 items-start">
         <div data-about-text>
-          <SplitWords text={site.tagline} className="font-display font-semibold tracking-tight leading-[1.08] text-[7vw] md:text-[3.2vw]" />
+          <SplitWords text={site.tagline} className="font-semibold tracking-tight leading-[1.08] text-[7vw] md:text-[3.2vw]" />
         </div>
         <figure className="md:sticky md:top-28 order-first md:order-none max-w-xs md:max-w-none">
           <Photo
@@ -58,7 +58,7 @@ export default function About() {
       <div data-stats className="grid grid-cols-2 md:grid-cols-4 gap-px bg-line mt-24 border border-line">
         {stats.map((s) => (
           <div key={s.l} data-stat className="bg-ink p-6 md:p-8">
-            <div className="font-display font-extrabold text-5xl md:text-6xl tracking-tighter text-accent">{s.n}</div>
+            <div className="font-display text-3xl md:text-5xl tracking-tight text-accent">{s.n}</div>
             <div className="mt-4 text-xl md:text-2xl font-medium leading-tight tracking-tight text-bone">{s.l}</div>
           </div>
         ))}

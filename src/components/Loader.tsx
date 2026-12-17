@@ -119,7 +119,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         <div>
           <div className="flex items-end justify-between gap-6">
             <div className="overflow-hidden">
-              <div data-ld className="font-display font-extrabold leading-[0.8] tracking-tighter text-[30vw] md:text-[20vw] tabular-nums text-accent">
+              <div data-ld className="font-display leading-[0.85] tracking-tight text-[22vw] md:text-[12vw] tabular-nums text-accent">
                 <span ref={pct}>00</span>
               </div>
             </div>
