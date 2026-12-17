@@ -4,6 +4,8 @@
   "name": "portfolio-website",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Workers Builds has no build command set, so wrangler builds dist itself before deploying
+  "build": { "command": "npm run build" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
